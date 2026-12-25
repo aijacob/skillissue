@@ -1,0 +1,63 @@
+{
+  "name": "skillissue",
+  "version": "1.0.0",
+  "description": "Malware scanner for AI agent skills and plugins. Checks a skill before you install it and audits the ones you already have. Nothing is run, nothing is uploaded, zero dependencies.",
+  "type": "module",
+  "bin": {
+    "skillissue": "skills/skillissue/scripts/skillissue.mjs"
+  },
+  "files": [
+    "skills/skillissue/SKILL.md",
+    "skills/skillissue/scripts",
+    "skills/skillissue/references",
+    ".claude-plugin",
+    "hooks",
+    "action.yml",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "scan": "node skills/skillissue/scripts/skillissue.mjs",
+    "selfcheck": "node skills/skillissue/scripts/skillissue.mjs . --fail-on medium --no-host-check",
+    "docs": "node tools/build-docs.mjs",
+    "registry": "node tools/build-registry.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "agent-skills",
+    "claude-skills",
+    "claude-plugin",
+    "skill-scanner",
+    "malware-scanner",
+    "prompt-injection",
+    "supply-chain-security",
+    "ai-agent-security",
+    "ai-security",
+    "llm-security",
+    "mcp-security",
+    "security-audit",
+    "security-scanner",
+    "static-analysis",
+    "skills-sh",
+    "skill-md",
+    "codex",
+    "cursor",
+    "gemini-cli",
+    "sarif"
+  ],
+  "author": "Athul Iyju Jacob (https://github.com/aijacob)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aijacob/skillissue.git"
+  },
+  "homepage": "https://github.com/aijacob/skillissue#readme",
+  "bugs": {
+    "url": "https://github.com/aijacob/skillissue/issues"
+  }
+}

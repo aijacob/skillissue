@@ -1,0 +1,51 @@
+name: skillissue
+description: Check the agent skills and plugins in a repository for malware, prompt injection and supply-chain tricks. Nothing is run, nothing is uploaded.
+author: Athul Iyju Jacob
+branding:
+  icon: alert-octagon
+  color: red
+
+inputs:
+  path:
+    description: What to check. A folder in the workspace, or anything the CLI accepts (owner/repo, a URL, a .skill file).
+    required: false
+    default: .
+  fail-on:
+    description: Fail the job at this level or worse. One of medium, high, critical, never.
+    required: false
+    default: high
+  sarif:
+    description: Write a SARIF report to this path, ready for github/codeql-action/upload-sarif. Leave empty to skip.
+    required: false
+    default: ''
+  args:
+    description: Extra arguments for the CLI, for example --exclude 'docs/**' --ignore LINT-002.
+    required: false
+    default: ''
+
+outputs:
+  verdict:
+    description: clean, review, risky or dangerous.
+    value: ${{ steps.scan.outputs.verdict }}
+
+runs:
+  using: composite
+  steps:
+    - id: scan
+      shell: bash
+      env:
+        SKILLISSUE_PATH: ${{ inputs.path }}
+        SKILLISSUE_FAIL_ON: ${{ inputs.fail-on }}
+        SKILLISSUE_SARIF: ${{ inputs.sarif }}
+        SKILLISSUE_ARGS: ${{ inputs.args }}
+      run: |
+        cli="$GITHUB_ACTION_PATH/skills/skillissue/scripts/skillissue.mjs"
+        extra=()
+        if [ -n "$SKILLISSUE_SARIF" ]; then extra+=(--sarif "$SKILLISSUE_SARIF"); fi
+        # shellcheck disable=SC2086
+        node "$cli" "$SKILLISSUE_PATH" --md --fail-on never --no-host-check $SKILLISSUE_ARGS >> "$GITHUB_STEP_SUMMARY" || true
+        # shellcheck disable=SC2086
+        verdict=$(node "$cli" "$SKILLISSUE_PATH" --json --fail-on never --no-host-check $SKILLISSUE_ARGS | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{try{console.log(JSON.parse(d).verdict)}catch{console.log('unknown')}})")
+        echo "verdict=$verdict" >> "$GITHUB_OUTPUT"
+        # shellcheck disable=SC2086
+        node "$cli" "$SKILLISSUE_PATH" --fail-on "$SKILLISSUE_FAIL_ON" --no-host-check "${extra[@]}" $SKILLISSUE_ARGS

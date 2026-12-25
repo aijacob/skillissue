@@ -1,0 +1,27 @@
+{
+  "name": "skillissue",
+  "version": "1.0.0",
+  "description": "Checks skills and plugins for malware before they are installed, and audits the ones you already have. Nothing is run, nothing is uploaded.",
+  "author": {
+    "name": "Athul Iyju Jacob",
+    "url": "https://github.com/aijacob"
+  },
+  "homepage": "https://github.com/aijacob/skillissue",
+  "repository": "https://github.com/aijacob/skillissue",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "skills",
+    "plugins",
+    "malware",
+    "supply-chain",
+    "prompt-injection"
+  ],
+  "network": {
+    "hosts": [
+      "codeload.github.com",
+      "api.github.com",
+      "gitlab.com"
+    ]
+  }
+}

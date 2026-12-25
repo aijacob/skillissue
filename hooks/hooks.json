@@ -1,0 +1,17 @@
+{
+  "description": "Checks a skill or plugin source before an install command is allowed to run.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/skillissue/scripts/skillissue.mjs\" hook",
+            "timeout": 40
+          }
+        ]
+      }
+    ]
+  }
+}

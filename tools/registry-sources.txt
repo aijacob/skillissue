@@ -1,0 +1,133 @@
+# Repositories whose skill and plugin names go into the identity registry
+# (skills/skillissue/scripts/data/known-skills.json).
+#
+# One owner/repo per line. `tools/build-registry.mjs` checks every entry again
+# on each run and drops any that is younger than 120 days, has fewer than
+# 1,500 stars, is archived, or no longer holds a skill.
+#
+# `origin`      the vendor or original author. Admitted from 200 stars, and
+#               when a name is carried by several publishers it is the origin
+#               that owns it.
+# `collection`  a curated list or marketplace that re-hosts other people's
+#               skills. Copies found there are not reported as look-alikes,
+#               and its names do not count as belonging to it.
+#
+# To propose an addition, open a pull request that adds a line here.
+
+origin anthropics/skills
+origin anthropics/claude-code
+origin anthropics/claude-plugins-official
+origin anthropics/knowledge-work-plugins
+origin obra/superpowers
+origin vercel-labs/agent-skills
+origin vercel-labs/skills
+origin vercel-labs/agent-browser
+origin vercel-labs/next-skills
+origin remotion-dev/skills
+origin supabase/agent-skills
+origin expo/skills
+origin better-auth/skills
+origin getsentry/skills
+origin mattpocock/skills
+antfu/skills
+origin cloudflare/skills
+origin huggingface/skills
+origin openai/skills
+origin microsoft/skills
+origin google-labs-code/stitch-skills
+origin googleworkspace/cli
+origin trailofbits/skills
+origin hashicorp/agent-skills
+origin stripe/ai
+origin multica-ai/andrej-karpathy-skills
+origin DietrichGebert/ponytail
+origin nextlevelbuilder/ui-ux-pro-max-skill
+origin JuliusBrussee/caveman
+origin browser-use/browser-use
+origin firecrawl/cli
+origin resend/resend-skills
+origin elevenlabs/skills
+origin neondatabase/agent-skills
+Dammyjay93/interface-design
+origin obsidianmd/obsidian-skills
+softaworks/agent-toolkit
+origin addyosmani/agent-skills
+origin coreyhaines31/marketingskills
+wshobson/agents
+origin callstackincubator/agent-skills
+Graphify-Labs/graphify
+origin garrytan/gstack
+origin Leonxlnx/taste-skill
+origin pbakaus/impeccable
+origin thedotmack/claude-mem
+tt-a1i/archify
+origin heygen-com/hyperframes
+nexu-io/open-design
+KnowifyLab/Understand-Anything
+career-ops-hq/career-ops
+mvanhorn/last30days-skill
+origin blader/humanizer
+cathrynlavery/diagram-design
+origin emilkowalski/skills
+ayghri/i-have-adhd
+K-Dense-AI/scientific-agent-skills
+alibaba/open-code-review
+mksglu/context-mode
+alchaincyf/nuwa-skill
+alchaincyf/huashu-design
+virgiliojr94/book-to-skill
+op7418/guizang-ppt-skill
+alirezarezvani/claude-skills
+phuryn/pm-skills
+OthmanAdi/planning-with-files
+JimLiu/baoyu-skills
+origin latent-spaces/brag
+KKKKhazix/khazix-skills
+teng-lin/notebooklm-py
+muratcankoylan/Agent-Skills-for-Context-Engineering
+backnotprop/plannotator
+nidhinjs/prompt-master
+AgriciDaniel/claude-obsidian
+Orchestra-Research/AI-Research-SKILLs
+Jeffallan/claude-skills
+tradermonty/claude-trading-skills
+Ryze-AI-Adgent/marketing-engineering-skills
+ScrapeCreators/social-media-research-skills
+revfactory/harness
+deanpeters/Product-Manager-Skills
+htdt/godogen
+tw93/Waza
+tech-leads-club/agent-skills
+sergebulaev/linkedin-skills
+SawyerHood/dev-browser
+browser-act/skills
+Q00/ouroboros
+nyldn/claude-octopus
+samber/cc-skills-golang
+ljagiello/ctf-skills
+wondelai/skills
+Owl-Listener/designer-skills
+himself65/finance-skills
+origin apify/agent-skills
+origin WordPress/agent-skills
+origin EpicGames/unreal-engine-skills-for-claude-code-plugin
+kenryu42/cc-safety-net
+daymade/claude-code-skills
+mrgoonie/claudekit-skills
+
+collection ComposioHQ/awesome-claude-skills
+collection sickn33/agentic-awesome-skills
+collection VoltAgent/awesome-openclaw-skills
+collection VoltAgent/claude-code-skills
+collection github/awesome-copilot
+collection davila7/claude-code-templates
+collection hesreallyhim/awesome-claude-code
+collection travisvn/awesome-claude-skills
+collection BehiSecc/awesome-claude-skills
+collection heilcheng/awesome-agent-skills
+collection libukai/awesome-agent-skills
+collection jeremylongshore/tons-of-skills-marketplace
+collection gamedev-skills/awesome-gamedev-agent-skills
+collection rohitg00/awesome-claude-code-toolkit
+collection composio-community/awesome-claude-plugins
+collection quemsah/awesome-claude-plugins
