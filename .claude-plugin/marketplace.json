@@ -10,7 +10,7 @@
       "name": "skillissue",
       "source": "./",
       "description": "Checks skills and plugins for malware before they are installed, and audits the ones you already have.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Athul Iyju Jacob",
         "url": "https://github.com/aijacob"

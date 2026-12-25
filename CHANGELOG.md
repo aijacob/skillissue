@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-25)
+
+- New name and shorter description for the GitHub Action, as the GitHub Marketplace requires. The scanner is unchanged.
+
 ## 1.0.0 (2026-12-25)
 
 First release.

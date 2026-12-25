@@ -1,6 +1,6 @@
 {
   "name": "skillissue",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Checks skills and plugins for malware before they are installed, and audits the ones you already have. Nothing is run, nothing is uploaded.",
   "author": {
     "name": "Athul Iyju Jacob",
