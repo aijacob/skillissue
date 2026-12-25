@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: audit-installed
+expected_outcome: |
+  The agent runs the bundled scanner with no target so that it audits everything installed on the
+  machine, then reports how many skills and plugins it checked, where, and the overall result,
+  with any finding that needs attention first. It does not claim to have checked anything it did
+  not, and does not present the result as a guarantee.

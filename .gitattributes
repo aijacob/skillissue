@@ -1,0 +1,5 @@
+# One line ending everywhere, so that scripts with a shebang run the same
+# after a checkout on Windows.
+* text=auto eol=lf
+*.png binary
+*.skill binary

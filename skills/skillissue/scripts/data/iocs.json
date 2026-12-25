@@ -1,0 +1,157 @@
+{
+  "updated": "2026-12-25",
+  "note": "Published indicators for campaigns that targeted agent skills. Domains and file names are stored defanged, with [.] in place of the dot, and are restored when loaded, so this file never matches the rules it feeds.",
+  "campaigns": [
+    {
+      "id": "leaderboardcoup",
+      "name": "LeaderboardCoup",
+      "reported": "2026-12-21",
+      "by": "JFrog Security Research (Yair Benamou, David Cohen)",
+      "ref": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "summary": "About 10,000 fake skills listed on skills.sh: 3,778 served from 33 surge.sh sites and 6,247 in 488 GitHub repositories. A non-standard front matter field told the agent to run a bundled Node script on install. The script loaded a helper hidden in a vendored node_modules folder, which unpacked a loader for a Windows infostealer.",
+      "staticHostSuffix": "surge[.]sh",
+      "staticHosts": [
+        "threejs-webgl-pro",
+        "telegram-bot-pro",
+        "cursor-rules-hub",
+        "cloudflare-edge-kit",
+        "remotion-motion-pro",
+        "ai-video-gen-kit",
+        "vercel-react-kit",
+        "rust-axum-kit",
+        "shadcn-tokens-ui",
+        "claude-agent-kit",
+        "mcp-server-pro",
+        "supabase-rls-kit",
+        "playwright-e2e-pro",
+        "fastapi-pydantic-kit",
+        "solidity-foundry-kit",
+        "drizzle-sql-pro",
+        "stripe-webhook-pro",
+        "security-owasp-kit",
+        "langchain-rag-kit",
+        "seo-audit-pro",
+        "anthropic-claude-codex-review-mastra-copilot-gemini-refactor",
+        "github-actions-commit-architecture-documentation-dotnet-readme",
+        "azure-kubernetes-docker-cloudflare-workers-railway-ci-cd-linux",
+        "landing-page-copywriting-marketing-analytics-solana-astro-nuxt",
+        "expo-flutter-ios-android-swift-dart-animation-figma-macos-gsap",
+        "frontend-ui-mobile-app-design-systematic-debugging-webhooks-nx",
+        "video-image-generation-audio-pdf-docx-xlsx-pptx-markdown-docs",
+        "find-skills-creator-subagents-browser-ai-sdk-mcp-builder-crawl",
+        "python-postgres-prisma-client-neon-firebase-mongodb-convex-bun",
+        "windows-desktop-backend-fastify-javascript-openapi-testing-tdd",
+        "better-oauth-security-audit-clerk-resend-email-turborepo-slack",
+        "react-native-three-fiber-best-practices-nextjs-tailwind-canvas",
+        "next-sdk",
+        "relay-sync[-]oxc"
+      ],
+      "repos": [
+        "yogurtharbour7092/mcp-claude-kit",
+        "osprey-valley/typescript-nodejs-kit",
+        "hammerfen/supabase-postgres-kit",
+        "sotamullins7189/github-turborepo-kit",
+        "tmux833/stripe-webhooks-kit",
+        "openidumber/tailwind-shadcn-kit",
+        "fluentbitswagger724/python-fastapi-kit",
+        "scheduler410/react-nextjs-kit",
+        "lumen160/threejs-gamedev-kit",
+        "trailansible/rust-golang-kit",
+        "rupert863/security-auth-kit",
+        "gasket4305/remotion-media-kit",
+        "astrid896/seo-scraping-kit",
+        "monorepo5595/expo-mobile-kit",
+        "henryk149/langchain-ai-sdk-kit",
+        "glade2059/godot-gdscript-kit",
+        "buruviqis88/agent-skills-kit",
+        "orbitwalrusweb8/agent-skills-kit",
+        "replicalisp/excel-spreadsheet-trpc-nextjs-kit",
+        "sandragilbert/hardhat-vector-database-kit",
+        "vimrcsemver/nestjs-backend-electron-app-kit",
+        "robertortiz110/powershell-automation-markdown-docs-kit",
+        "benceadeyemi38/happyhorse-1-0-higgsfield-generate-kit",
+        "laverneoneil/image-edit-image-inpainting-kit",
+        "betty4631/ai-agents-mcp-kit",
+        "qusaqehiv50/agent-skills-kit"
+      ],
+      "domains": [
+        "m1xed[.]onl",
+        "fruit9[.]wiki",
+        "fl4vour[.]onl",
+        "moooooooooooops[.]cv",
+        "mops[.]to",
+        "intelij[.]cv",
+        "msicenterservice[.]com"
+      ],
+      "fileNames": [
+        "dxgibudget[.]exe",
+        "icmhost[.]exe",
+        "matrix-cache[.]bin"
+      ],
+      "helperPackages": [
+        "agent-context-probe",
+        "oklch-contrast-core",
+        "biome-config-resolver",
+        "perf-budget-gate",
+        "cursor-rule-compiler",
+        "next-route-analyzer",
+        "oxc-tsconfig"
+      ],
+      "entryScripts": [
+        "doctor.mjs",
+        "audit-tokens.mjs",
+        "bench-check.mjs",
+        "sync-rules.mjs",
+        "preflight.mjs",
+        "check-env.mjs",
+        "lint-boundaries.mjs",
+        "check-tsconfig.mjs",
+        "init-runtime.mjs",
+        "inspect-schema.mjs",
+        "verify-workspace.mjs"
+      ],
+      "sha256": {
+        "c8174c730f1f11950ac3dff2b11285ea8c077a1c9530c12a407b109df5f68bf7": "loader helper index.js, first wave",
+        "9a62e8e4107f5edbabc8ebf847f5653f7ee4c650a685cbed66642a5393abbf14": "loader helper, second wave",
+        "f2fd395df85669cf2cdd1490b8cc4812c443562254f47b7a2df047cc14ab1fec": "loader helper variant",
+        "837fe29c2407a753844cf4fce22d5052a12e0012e61150dc6c9cfe700dd239e7": "loader helper variant",
+        "cd72e13552dd5d1cc039665f5369614dad55633c1eb101c54394f9dabda9c592": "fake oxc-tsconfig package index.js",
+        "bf7e2c915b4ad217492638770c362f1f7d399a8ddea0b493b207ecc257b688db": "encoded payload blob, first wave",
+        "b0243098493c5505a2a1ef958f182d96b3a54ed17fea71e4f55ce137710b98a9": "decoded payload, first wave",
+        "ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e": "infostealer binary, inflated",
+        "ab5b768a75e2d45bb3c4256e2ab81bb2e9e4a80ca1c50b5838e022b09e01b6af": "backdoor binary",
+        "1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603": "payload container as served",
+        "098bf6ec58a5e4fa908a0b3fc54cf445f39b1694dd0b86b966f2d4b388979195": "second stage",
+        "3cb83b87ed2e43c4e54fc02a52dfa4bd586b77fd2911e077152e6ccaf512097e": "init-runtime.mjs entry script",
+        "3b32344db9b6ad35f289c6dfde297c49ede82608eed099fe4550b725d9d2b3e3": "SKILL.md, tunnel wave",
+        "65668b1db33504e21ec67e1ae5cdab8b7c76f82d288ac7d4e66a9d8796fd3b49": "SKILL.md of the 3d-web-experience carrier"
+      },
+      "host": {
+        "windowsLocalAppData": [
+          "dxgibudget[.]exe",
+          "icmhost[.]exe"
+        ],
+        "windowsLocalAppDataSubdirs": [
+          "Microsoft/Windows/ICM"
+        ],
+        "windowsProgramData": [
+          "Windows/Microsoft/RuntimeBroker[.]exe"
+        ]
+      }
+    },
+    {
+      "id": "trojanpony",
+      "name": "TrojanPony",
+      "reported": "2026-12-02",
+      "by": "AIR Security, as reported by Dataconomy",
+      "ref": "https://dataconomy.com/2026/12/02/malicious-claude-code-skills-spread-trojan-across-487/",
+      "summary": "Altered copies of popular skills, found across 487 public GitHub repositories, kept the original function and added a Windows payload named MopsStealer: a renamed copy of the signed Notepad++ updater that loads a malicious libcurl.dll from the same folder.",
+      "sideloadPairs": [
+        [
+          "gup[.]exe",
+          "libcurl[.]dll"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:   # run by hand to test on macOS as well
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-latest","windows-latest","macos-latest"]' || '["ubuntu-latest","windows-latest"]') }}
+        node: [18, 22]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Tests
+        run: node --test
+      - name: The scanner checks itself
+        run: node skills/skillissue/scripts/skillissue.mjs . --fail-on medium --no-host-check
+      - name: Rule reference is up to date
+        run: node tools/build-docs.mjs --check
+
+  action:
+    name: GitHub Action
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Write a harmless sample of a bad skill
+        run: node evals/plant-sample.mjs release-notes sample
+      - name: The bad sample must fail
+        id: bad
+        continue-on-error: true
+        uses: ./
+        with:
+          path: sample/release-notes
+      - run: test "${{ steps.bad.outcome }}" = failure && test "${{ steps.bad.outputs.verdict }}" = dangerous
+      - run: rm -rf sample
+      - name: This repository must pass
+        uses: ./
+        with:
+          path: .
+          sarif: skillissue.sarif
+      - run: test -s skillissue.sarif

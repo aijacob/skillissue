@@ -1,0 +1,7 @@
+node_modules/
+*.sarif
+*.tgz
+skillissue-report.json
+.DS_Store
+Thumbs.db
+/dist/

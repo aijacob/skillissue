@@ -1,0 +1,514 @@
+{
+ "updated": "2026-12-25",
+ "criteria": {
+  "minStars": 1500,
+  "originMinStars": 200,
+  "minAgeDays": 120,
+  "topStars": 20000,
+  "topMaxNames": 60
+ },
+ "sources": [
+  {
+   "repo": "anthropics/skills",
+   "origin": true,
+   "top": true,
+   "names": ["academy-guide", "algorithmic-art", "brand-guidelines", "canvas-design", "claude-api", "discernment-nudge", "doc-coauthoring", "document-skills", "docx", "frontend-design", "internal-comms", "mcp-builder", "pdf", "pptx", "skill-creator", "skills", "slack-gif-creator", "template", "template-skill", "theme-factory", "web-artifacts-builder", "webapp-testing", "xlsx"]
+  },
+  {
+   "repo": "anthropics/claude-code",
+   "origin": true,
+   "top": true,
+   "names": ["agents-md", "diff", "easel", "hipaa-default", "privacy", "sec-default", "telemetry"]
+  },
+  {
+   "repo": "anthropics/claude-plugins-official",
+   "origin": true,
+   "top": true,
+   "names": ["access", "agent-development", "agent-sdk-dev", "asana", "attack-surface-analysis", "breakdown-diagnosis", "breakdown-to-next-report", "build-mcp-app", "build-mcp-server", "build-mcpb", "cardputer-buddy", "champion-kit", "ci-review", "clangd-lsp", "claude-automation-recommender", "claude-code-setup", "claude-for-manufacturing", "claude-md-improver", "claude-md-management", "claude-security", "climb", "code-modernization", "code-review", "code-simplifier", "command-development", "commit-commands", "configure", "context7", "csharp-lsp", "custom-connector", "customer-inquiry-intake", "cwc-makers", "daily-production-report", "data-consolidate", "design-space-explore", "discord", "example-command", "example-plugin", "example-skill", "explanatory-output-style", "fakechat", "faq", "feature-dev", "firebase", "frontend-design", "github", "gitlab", "gopls-lsp", "hackathon", "hook-development", "hookify", "hosted", "imessage", "inspection-to-capa", "install-cli", "jdtls-lsp", "kotlin-lsp", "laravel-boost", "learning-output-style", "linear", "lua-lsp", "m5-onboard", "math-olympiad", "math-proof", "maturity", "mcp-integration", "mcp-server-dev", "mcp-tunnels", "morning-plant-pulse", "ncr-writeup", "office-hours", "onboarding", "patterns", "php-lsp", "playground", "playwright", "plugin-dev", "plugin-settings", "plugin-structure", "pr-review-toolkit", "project-artifact", "pyright-lsp", "quote-build", "ralph-loop", "receipts", "rfq-to-quote", "root-cause-capa", "routines", "ruby-lsp", "rust-analyzer-lsp", "security-guidance", "serena", "session-report", "siege", "skill-creator", "skill-development", "solo", "supplier-escape-to-alternate-source", "supplier-quote-request", "swift-lsp", "telegram", "terraform", "theme-examples", "threat-model", "trade-study-report", "typescript-lsp", "writing-hookify-rules", "writing-rules"]
+  },
+  {
+   "repo": "anthropics/knowledge-work-plugins",
+   "origin": true,
+   "top": true,
+   "names": ["accessibility-review", "account-context", "account-plan", "account-research", "account-tiering", "ad-manager", "analyze", "android", "ap-processor", "apollo", "architecture", "audit-support", "bio-research", "brand-review", "brand-style", "brand-voice", "brand-voice-enforcement", "brief", "build-agent", "build-connector", "build-dashboard", "build-zoom-bot", "build-zoom-contact-center-app", "build-zoom-meeting-app", "build-zoom-meeting-sdk-app", "build-zoom-phone-integration", "build-zoom-rest-api-app", "build-zoom-team-chat-app", "build-zoom-video-sdk-app", "build-zoom-virtual-agent", "business-pulse", "call-list", "call-prep", "call-summary", "campaign-plan", "canva-creator", "capacity-plan", "cash-flow-snapshot", "change-request", "choose-zoom-approach", "client-view", "close-management", "close-month", "close-plan", "cobrowse-sdk", "code-review", "common-room", "comp-analysis", "competitive-brief", "competitive-intelligence", "compliance-check", "compliance-tracking", "component-view", "compose-outreach", "contact-actions", "contact-center", "contact-research", "content-creation", "content-strategy", "contract-review", "cowork-plugin-customizer", "cowork-plugin-management", "create-an-asset", "create-cowork-plugin", "create-viz", "crm-autopilot", "crm-hygiene-check", "customer-escalation", "customer-health", "customer-research", "customer-support", "customer-voice", "daily-briefing", "data", "data-context-extractor", "data-visualization", "deal-advance-gap", "deal-review", "deal-signals", "deal-slip-scenario", "debug", "debug-zoom", "debug-zoom-integration", "deploy-checklist", "design", "design-critique", "design-handoff", "design-mcp-workflow", "design-system", "digest", "discover-brand", "documentation", "draft-content", "draft-offer", "draft-outreach", "draft-response", "electron", "email-sequence", "end-of-day", "engineering", "enrich-lead", "enterprise-search", "expansion-whitespace", "explore-data", "finance", "financial-statements", "flutter", "forecast", "general", "grant-rfp-writer", "grow-pipeline", "growth-pulse", "guideline-generation", "handle-objection", "hiring-screener", "human-resources", "inbox-manager", "inbox-sweep", "incident-response", "instrument-data-to-allotrope", "interview-prep", "inventory-planner", "invoice-chase", "ios", "job-post-builder", "journal-entry", "journal-entry-prep", "kb-article", "knowledge-synthesis", "lead-finder", "lead-triage", "legal", "legal-response", "legal-risk-assessment", "linux", "log-activity", "macos", "manager-report", "marketing", "marketing-monday", "meeting-briefing", "meeting-sdk", "memory-management", "metrics-review", "monday-brief", "month-end-prep", "nextflow-development", "oauth", "onboarding", "operations", "org-planning", "outreach-composer", "pay-the-bills", "payroll-prep", "pdf-viewer", "people-report", "performance-report", "performance-review", "phone", "pipeline-review", "plan-payroll", "plan-zoom-integration", "plan-zoom-product", "policy-lookup", "probe-sdk", "process-doc", "process-optimization", "product-brainstorming", "product-management", "productivity", "proposal-builder", "prospect", "react-native", "reactivate", "reconciliation", "recruiting-pipeline", "renewal-radar", "rep-context", "report-builder", "report-pack", "research-synthesis", "rest-api", "restock", "review-contract", "review-reputation", "risk-assessment", "rivet-sdk", "roadmap-update", "roi-attribution", "route-lead", "rtms", "runbook", "sales", "schedule-meeting", "scientific-problem-selection", "scribe", "scvi-tools", "search", "search-strategy", "seo-ai-visibility", "seo-audit", "sequence-load", "setup", "setup-zoom-mcp", "setup-zoom-oauth", "setup-zoom-webhooks", "setup-zoom-websockets", "signature-request", "single-cell-rna-qc", "slack", "slack-by-salesforce", "slack-messaging", "slack-search", "small-business", "smb-onboard", "smb-router", "social-content-engine", "source-management", "sox-testing", "speed-to-lead", "sprint-planning", "sql-queries", "stakeholder-map", "stakeholder-update", "standup", "start", "statistical-analysis", "status-report", "synthesize-research", "system-design", "task-management", "tax-prep", "tax-season-organizer", "team-chat", "team-pipeline", "tech-debt", "testing-strategy", "ticket-deflector", "ticket-triage", "triage-nda", "ui-toolkit", "unity", "unreal", "update", "update-opportunity", "user-research", "ux-copy", "validate-data", "variance-analysis", "vendor-check", "vendor-review", "video-sdk", "view-pdf", "virtual-agent", "watchlist", "web", "webhooks", "websockets", "weekly-prep-brief", "weekly-wrap", "whiteboard", "win-loss-review", "windows", "write-query", "write-spec", "zoom-apps-sdk", "zoom-cobrowse-sdk", "zoom-general", "zoom-mcp", "zoom-meeting-sdk-android", "zoom-meeting-sdk-electron", "zoom-meeting-sdk-ios", "zoom-meeting-sdk-macos", "zoom-meeting-sdk-react-native", "zoom-meeting-sdk-unreal", "zoom-meeting-sdk-web", "zoom-meeting-sdk-web-client-view", "zoom-meeting-sdk-web-component-view", "zoom-meeting-sdk-windows", "zoom-oauth", "zoom-plugin", "zoom-rtms", "zoom-video-sdk-android", "zoom-video-sdk-flutter", "zoom-video-sdk-ios", "zoom-video-sdk-macos", "zoom-video-sdk-react-native", "zoom-video-sdk-unity"]
+  },
+  {
+   "repo": "obra/superpowers",
+   "origin": true,
+   "top": true,
+   "names": ["brainstorming", "diagnosing-superpowers", "dispatching-parallel-agents", "executing-plans", "finishing-a-development-branch", "receiving-code-review", "requesting-code-review", "subagent-driven-development", "superpowers", "systematic-debugging", "test-driven-development", "using-git-worktrees", "using-superpowers", "verification-before-completion", "writing-plans", "writing-skills"]
+  },
+  {
+   "repo": "vercel-labs/agent-skills",
+   "origin": true,
+   "top": true,
+   "names": ["composition-patterns", "deploy-to-vercel", "react-best-practices", "react-native-skills", "react-view-transitions", "vercel-cli-with-tokens", "vercel-composition-patterns", "vercel-optimize", "vercel-react-best-practices", "vercel-react-native-skills", "vercel-react-view-transitions", "web-design-guidelines", "writing-guidelines"]
+  },
+  {
+   "repo": "vercel-labs/skills",
+   "origin": true,
+   "top": true,
+   "names": ["find-skills"]
+  },
+  {
+   "repo": "vercel-labs/agent-browser",
+   "origin": true,
+   "top": true,
+   "names": ["agent-browser", "agentcore", "core", "derive-client", "dogfood", "electron", "modern-web-guidance", "poppy", "slack", "vercel", "vercel-sandbox", "webmcp-gen"]
+  },
+  {
+   "repo": "remotion-dev/skills",
+   "origin": true,
+   "top": true,
+   "names": ["remotion-best-practices", "remotion-captions", "remotion-create", "remotion-docs", "remotion-elements", "remotion-interactivity", "remotion-license", "remotion-maps", "remotion-markup", "remotion-multimedia", "remotion-render", "remotion-saas", "remotion-studio", "remotion-upgrade"]
+  },
+  {
+   "repo": "supabase/agent-skills",
+   "origin": true,
+   "top": true,
+   "names": ["agent-skills", "supabase", "supabase-postgres-best-practices"]
+  },
+  {
+   "repo": "expo/skills",
+   "origin": true,
+   "top": true,
+   "names": ["eas-app-stores", "eas-hosting", "eas-observe", "eas-simulator", "eas-update", "eas-update-insights", "eas-workflows", "expo", "expo-animation", "expo-app-clip", "expo-brownfield", "expo-data-fetching", "expo-design-system", "expo-dev-client", "expo-dom", "expo-examples", "expo-experiments", "expo-mascot", "expo-migrate-module", "expo-module", "expo-native-ui", "expo-overview", "expo-project-structure", "expo-router", "expo-ui", "expo-upgrade", "expo-web-to-native"]
+  },
+  {
+   "repo": "better-auth/skills",
+   "origin": true,
+   "top": true,
+   "names": ["auth-skills", "best-practices", "better-auth", "better-auth-best-practices", "better-auth-security-best-practices", "create-auth", "email-and-password-best-practices", "emailandpassword", "organization", "organization-best-practices", "security", "skills", "two-factor-authentication-best-practices", "twofactor"]
+  },
+  {
+   "repo": "getsentry/skills",
+   "origin": true,
+   "top": true,
+   "names": ["agents-md", "blog-writing-guide", "brand-guidelines", "browse-local-sentry", "claude-settings-audit", "code-review", "code-simplifier", "commit", "create-branch", "django-access-review", "django-perf-review", "doc-coauthoring", "document-api-endpoint", "find-bugs", "gh-review-requests", "gha-security-review", "iterate-pr", "pr-link-issue", "pr-screenshots", "pr-writer", "presentation-creator", "prompt-optimizer", "review-loop", "secret-serialization", "security-model", "security-review", "seer-pointer", "sentry-skills", "skill-scanner", "skill-writer", "skills", "sred-project-organizer", "sred-work-summary", "triage-frontend-issues", "typing-exclusion-worker"]
+  },
+  {
+   "repo": "mattpocock/skills",
+   "origin": true,
+   "top": true,
+   "names": ["ask-matt", "claude-handoff", "code-review", "codebase-design", "diagnosing-bugs", "domain-modeling", "ea", "git-guardrails-claude-code", "grill-me", "grill-with-docs", "grilling", "handoff", "implement", "implement-spec", "improve-codebase-architecture", "loop-me", "mattpocock-skills", "migrate-to-shoehorn", "perfect-docs", "pr", "prototype", "research", "retro", "scaffold-exercises", "setup-matt-pocock-skills", "setup-ts-deep-modules", "skills", "software-factory", "tdd", "teach", "to-questionnaire", "to-spec", "to-tickets", "triage", "wait-what", "wayfinder", "wizard", "writing-beats", "writing-for-agents", "writing-fragments", "writing-shape"]
+  },
+  {
+   "repo": "antfu/skills",
+   "names": ["antfu", "antfu-create-pr", "antfu-dispatcher", "antfu-issue-triage", "antfu-query", "antfu-repo-security", "antfu-review", "antfu-simplify", "antfu-upgrade-deps", "nitro", "nuxt", "pinia", "pnpm", "unocss", "vite", "vitepress", "vitest", "vue"]
+  },
+  {
+   "repo": "cloudflare/skills",
+   "origin": true,
+   "top": true,
+   "names": ["agents-sdk", "artifacts", "basin", "cf-cli", "cloudflare", "cloudflare-app-bootstrap", "cloudflare-email-service", "cloudflare-one", "cloudflare-one-migrations", "durable-objects", "flagship", "frameworks-on-cloudflare", "gateway-workers", "k2", "nextjs-on-cloudflare", "programmable-flow-protection", "sandbox-migrate-to-next", "sandbox-next", "sandbox-stable", "skills", "turnstile-spin", "web-perf", "workers-best-practices", "workers-development", "workers-profiling", "wrangler"]
+  },
+  {
+   "repo": "huggingface/skills",
+   "origin": true,
+   "top": true,
+   "names": ["hf-cli", "hf-cloud-aws-context-discovery", "hf-cloud-python-env-setup", "hf-cloud-sagemaker-deployment-planner", "hf-cloud-sagemaker-iam-preflight", "hf-cloud-sagemaker-production-defaults", "hf-cloud-serving-image-selection", "hf-jobs", "hf-mem", "hf-sandbox", "hf-share-trace", "hf-space-artifact", "hf-space-static", "huggingface-datasets", "huggingface-gradio", "huggingface-papers", "huggingface-skills", "huggingface-spaces", "huggingface-trackio", "huggingface-vision-trainer", "huggingface-zerogpu", "skills", "train-sentence-transformers", "transformers-js", "trl-training"]
+  },
+  {
+   "repo": "openai/skills",
+   "origin": true,
+   "top": true,
+   "names": ["aspnet-core", "chatgpt-apps", "cli-creator", "cloudflare-deploy", "define-goal", "figma", "figma-code-connect-components", "figma-create-design-system-rules", "figma-create-new-file", "figma-generate-design", "figma-generate-library", "figma-implement-design", "figma-use", "gh-address-comments", "gh-fix-ci", "hatch-pet", "imagegen", "jupyter-notebook", "linear", "migrate-to-codex", "netlify-deploy", "notion-knowledge-capture", "notion-meeting-intelligence", "notion-research-documentation", "notion-spec-to-implementation", "openai-docs", "pdf", "playwright", "playwright-interactive", "plugin-creator", "render-deploy", "screenshot", "security-best-practices", "security-ownership-map", "security-threat-model", "sentry", "skill-creator", "skill-installer", "speech", "transcribe", "vercel-deploy", "winui-app", "yeet"]
+  },
+  {
+   "repo": "microsoft/skills",
+   "origin": true,
+   "top": true,
+   "names": ["agent-framework-azure-ai-py", "airunway-aks-setup", "aks-cost-optimization", "aks-gpu-inference", "aks-known-issues", "aks-network-capture", "aks-skills", "aks-troubleshooting", "appinsights-instrumentation", "applicationinsights-web-ts", "assess-observability-health", "azure", "azure-advisor", "azure-advisor-actionability", "azure-advisor-cost-optimization", "azure-ai", "azure-ai-agents-persistent-dotnet", "azure-ai-agents-persistent-java", "azure-ai-anomalydetector-java", "azure-ai-contentsafety-java", "azure-ai-contentsafety-py", "azure-ai-contentsafety-ts", "azure-ai-contentunderstanding-py", "azure-ai-document-intelligence-dotnet", "azure-ai-document-intelligence-ts", "azure-ai-formrecognizer-java", "azure-ai-language-conversations-py", "azure-ai-ml-py", "azure-ai-openai-dotnet", "azure-ai-projects-dotnet", "azure-ai-projects-java", "azure-ai-projects-py", "azure-ai-projects-ts", "azure-ai-textanalytics-py", "azure-ai-transcription-py", "azure-ai-translation-document-py", "azure-ai-translation-text-py", "azure-ai-translation-ts", "azure-ai-vision-imageanalysis-java", "azure-ai-vision-imageanalysis-py", "azure-ai-voicelive-dotnet", "azure-ai-voicelive-java", "azure-ai-voicelive-py", "azure-ai-voicelive-ts", "azure-aigateway", "azure-app-onboard", "azure-app-onboard-prereq", "azure-appconfiguration-java", "azure-appconfiguration-py", "azure-appconfiguration-ts", "azure-appservice-deploy", "azure-cloud-migrate", "azure-communication-callautomation-java", "azure-communication-callingserver-java", "azure-communication-chat-java", "azure-communication-common-java", "azure-communication-sms-java", "azure-compliance", "azure-compute", "azure-compute-batch-java", "azure-containerregistry-py", "azure-cosmos-db-py", "azure-cosmos-java", "azure-cosmos-py", "azure-cosmos-rust", "azure-cosmos-ts", "azure-cost", "azure-data-tables-java", "azure-data-tables-py", "azure-deploy", "azure-diagnostics", "azure-enterprise-infra-planner", "azure-eventgrid-dotnet", "azure-eventgrid-java", "azure-eventgrid-py", "azure-eventhub-dotnet", "azure-eventhub-java", "azure-eventhub-py", "azure-eventhub-rust", "azure-eventhub-ts", "azure-identity-dotnet", "azure-identity-java", "azure-identity-py", "azure-identity-rust", "azure-identity-ts", "azure-keyvault-certificates-rust", "azure-keyvault-keys-rust", "azure-keyvault-keys-ts", "azure-keyvault-py", "azure-keyvault-secrets-rust", "azure-keyvault-secrets-ts", "azure-kubernetes", "azure-kubernetes-app-deploy", "azure-kubernetes-automatic-readiness", "azure-kusto", "azure-kusto-graph", "azure-kusto-graph-skills", "azure-kusto-irql", "azure-kusto-irql-graph", "azure-local", "azure-local-multi-rack", "azure-local-skills", "azure-maps-search-dotnet", "azure-messaging", "azure-messaging-webpubsub-java", "azure-messaging-webpubsubservice-py", "azure-mgmt-apicenter-dotnet", "azure-mgmt-apicenter-py", "azure-mgmt-apimanagement-dotnet", "azure-mgmt-apimanagement-py", "azure-mgmt-applicationinsights-dotnet", "azure-mgmt-arizeaiobservabilityeval-dotnet", "azure-mgmt-botservice-dotnet", "azure-mgmt-botservice-py", "azure-mgmt-fabric-dotnet", "azure-mgmt-fabric-py", "azure-mgmt-mongodbatlas-dotnet", "azure-mgmt-weightsandbiases-dotnet", "azure-microsoft-playwright-testing-ts", "azure-monitor-ingestion-java", "azure-monitor-ingestion-py", "azure-monitor-opentelemetry-exporter-java", "azure-monitor-opentelemetry-exporter-py", "azure-monitor-opentelemetry-py", "azure-monitor-opentelemetry-ts", "azure-monitor-query-java", "azure-monitor-query-py", "azure-observability", "azure-postgres-ts", "azure-prepare", "azure-quotas", "azure-reliability", "azure-resource-lookup", "azure-resource-manager-cosmosdb-dotnet", "azure-resource-manager-durabletask-dotnet", "azure-resource-manager-mysql-dotnet", "azure-resource-manager-playwright-dotnet", "azure-resource-manager-postgresql-dotnet", "azure-resource-manager-redis-dotnet", "azure-resource-manager-sql-dotnet", "azure-resource-visualizer", "azure-sdk-dotnet", "azure-sdk-java", "azure-sdk-python", "azure-sdk-rust", "azure-sdk-typescript", "azure-search-documents-dotnet", "azure-search-documents-py", "azure-search-documents-ts", "azure-search-nav", "azure-security-keyvault-keys-dotnet", "azure-security-keyvault-keys-java", "azure-security-keyvault-secrets-java", "azure-servicebus-dotnet", "azure-servicebus-py", "azure-servicebus-ts", "azure-skills", "azure-speech-to-text-rest-py", "azure-storage", "azure-storage-blob-java", "azure-storage-blob-py", "azure-storage-blob-rust", "azure-storage-blob-ts", "azure-storage-file-datalake-py", "azure-storage-file-share-py", "azure-storage-file-share-ts", "azure-storage-queue-py", "azure-storage-queue-rust", "azure-storage-queue-ts", "azure-support", "azure-upgrade", "azure-validate", "azure-web-pubsub-ts", "capacity", "cloud-solution-architect", "connect-observability", "continual-learning", "copilot-sdk", "cost-analysis", "cost-estimation", "cost-governance", "cost-optimization", "customize", "debugview", "declarative-agent-developer", "deep-wiki", "deploy-model", "discover-azure-skills", "entra-agent-id", "entra-app-registration", "fastapi-router-py", "finetuning", "foundry-iq", "foundry-iq-skills", "frontend-design-review", "frontend-ui-dark-ts", "github-issue-creator", "install-atk", "kql", "m365-agent-evaluator", "m365-agents-dotnet", "m365-agents-py", "m365-agents-ts", "mcp-builder", "microsoft-365-agents-toolkit", "microsoft-azure-webjobs-extensions-authentication-events-dotnet", "microsoft-docs", "microsoft-foundry", "podcast-generation", "preset", "pydantic-models-py", "react-flow-node-ts", "skill-creator", "slack-to-teams", "teams-app-developer", "troubleshoot-observability", "ui-widget-developer", "verify-observability-fix", "wiki-ado-convert", "wiki-agents-md", "wiki-architect", "wiki-changelog", "wiki-llms-txt", "wiki-onboarding", "wiki-page-writer", "wiki-qa", "wiki-researcher", "wiki-vitepress", "zustand-store-ts"]
+  },
+  {
+   "repo": "google-labs-code/stitch-skills",
+   "origin": true,
+   "top": true,
+   "names": ["code-to-design", "design-md", "enhance-prompt", "extract-design-md", "extract-static-html", "generate-design", "manage-design-system", "react-components", "react-native", "react-vite-dashboard", "remotion", "shadcn-ui", "site-md", "stitch-loop", "taste-design", "upload-to-stitch"]
+  },
+  {
+   "repo": "googleworkspace/cli",
+   "origin": true,
+   "top": true,
+   "names": ["gws-admin-reports", "gws-calendar", "gws-calendar-agenda", "gws-calendar-insert", "gws-chat", "gws-chat-send", "gws-classroom", "gws-docs", "gws-docs-write", "gws-drive", "gws-drive-upload", "gws-events", "gws-events-renew", "gws-events-subscribe", "gws-forms", "gws-gmail", "gws-gmail-forward", "gws-gmail-read", "gws-gmail-reply", "gws-gmail-reply-all", "gws-gmail-send", "gws-gmail-triage", "gws-gmail-watch", "gws-keep", "gws-meet", "gws-modelarmor", "gws-modelarmor-create-template", "gws-modelarmor-sanitize-prompt", "gws-modelarmor-sanitize-response", "gws-people", "gws-script", "gws-script-push", "gws-shared", "gws-sheets", "gws-sheets-append", "gws-sheets-read", "gws-slides", "gws-tasks", "gws-workflow", "gws-workflow-email-to-task", "gws-workflow-file-announce", "gws-workflow-meeting-prep", "gws-workflow-standup-report", "gws-workflow-weekly-digest", "persona-content-creator", "persona-customer-support", "persona-event-coordinator", "persona-exec-assistant", "persona-hr-coordinator", "persona-it-admin", "persona-project-manager", "persona-researcher", "persona-sales-ops", "persona-team-lead", "recipe-backup-sheet-as-csv", "recipe-batch-invite-to-event", "recipe-block-focus-time", "recipe-bulk-download-folder", "recipe-collect-form-responses", "recipe-compare-sheet-tabs", "recipe-copy-sheet-for-new-month", "recipe-create-classroom-course", "recipe-create-doc-from-template", "recipe-create-events-from-sheet", "recipe-create-expense-tracker", "recipe-create-feedback-form", "recipe-create-gmail-filter", "recipe-create-meet-space", "recipe-create-presentation", "recipe-create-shared-drive", "recipe-create-task-list", "recipe-create-vacation-responder", "recipe-draft-email-from-doc", "recipe-email-drive-link", "recipe-find-free-time", "recipe-find-large-files", "recipe-forward-labeled-emails", "recipe-generate-report-from-sheet", "recipe-label-and-archive-emails", "recipe-log-deal-update", "recipe-organize-drive-folder", "recipe-plan-weekly-schedule", "recipe-post-mortem-setup", "recipe-reschedule-meeting", "recipe-review-meet-participants", "recipe-review-overdue-tasks", "recipe-save-email-attachments", "recipe-save-email-to-doc", "recipe-schedule-recurring-event", "recipe-send-team-announcement", "recipe-share-doc-and-notify", "recipe-share-event-materials", "recipe-share-folder-with-team", "recipe-sync-contacts-to-sheet", "recipe-watch-drive-changes"]
+  },
+  {
+   "repo": "trailofbits/skills",
+   "origin": true,
+   "top": true,
+   "names": ["address-sanitizer", "adjudicate-regression", "aflpp", "agentic-actions-auditor", "algorand-vulnerability-scanner", "atheris", "audit-augmentation", "audit-context-building", "audit-prep-assistant", "building-secure-contracts", "burpsuite-project-parser", "c-review", "cairo-vulnerability-scanner", "cargo-fuzz", "chrome-mcp-troubleshooting", "code-improver", "code-maturity-assessor", "codeql", "constant-time-analysis", "constant-time-testing", "cosmos-vulnerability-scanner", "coverage-analysis", "crypto-protocol-diagram", "culture-index", "cvss-scoring", "devcontainer-setup", "diagramming-code", "differential-review", "dimensional-analysis", "dwarf-expert", "entry-point-analyzer", "firebase-apk-scanner", "fp-check", "fuzzing-dictionary", "fuzzing-obstacles", "genotoxic", "gh-cli", "git-cleanup", "github-triage", "goal-prompt", "graph-evolution", "guidelines-advisor", "harness-writing", "hunt-regressions", "implement-patch", "insecure-defaults", "interpreting-culture-index", "let-fate-decide", "libafl", "libfuzzer", "mermaid-to-proverif", "migrate-orjson-to-meteorjson", "modern-cpp", "modern-python", "mutation-testing", "open-sourcing", "ossfuzz", "patching-bugs", "plugin-dev", "post-patch-validation", "pr-improver", "prepare-regression", "property-based-testing", "prove-patch", "regression-hunt", "replay-regression", "report-regressions", "reproduce-bug", "reproduce-regression", "review-panel", "review-walkthrough", "rust-review", "ruzzy", "sarif-parsing", "second-opinion", "secure-workflow-guide", "semgrep", "semgrep-rule-creator", "semgrep-rule-variant-creator", "sharp-edges", "skill-improver", "slicing-code-context", "solana-vulnerability-scanner", "spec-to-code-compliance", "static-analysis", "substrate-vulnerability-scanner", "supply-chain-risk-auditor", "taint-trace", "testing-handbook-generator", "testing-handbook-skills", "token-integration-analyzer", "ton-vulnerability-scanner", "trailmark", "trailmark-finding-triage", "trailmark-review-gate", "trailmark-structural", "trailmark-summary", "trailmark-variant-neighborhood", "validate-bug", "variant-analysis", "vector-forge", "vulnerability-triage-brocards", "writing-lean-proofs", "wycheproof", "yara-authoring", "yara-rule-authoring", "zeroize-audit"]
+  },
+  {
+   "repo": "hashicorp/agent-skills",
+   "origin": true,
+   "top": true,
+   "names": ["aws-ami-builder", "azure-image-builder", "azure-verified-modules", "new-terraform-provider", "packer", "provider-actions", "provider-configuration", "provider-docs", "provider-ephemeral-resources", "provider-framework-migration", "provider-resources", "provider-test-patterns", "push-to-registry", "refactor-module", "run-acceptance-tests", "terraform", "terraform-policy", "terraform-search-import", "terraform-stacks", "terraform-style-guide", "terraform-test", "windows-builder"]
+  },
+  {
+   "repo": "stripe/ai",
+   "origin": true,
+   "top": true,
+   "names": ["connect-recommend", "connect-required-verification-information", "metronome", "plugin", "stripe", "stripe-apps", "stripe-best-practices", "stripe-bfcm-dashboard", "stripe-directory", "stripe-docs", "stripe-implementation-planner", "stripe-pay", "stripe-projects"]
+  },
+  {
+   "repo": "multica-ai/andrej-karpathy-skills",
+   "origin": true,
+   "top": true,
+   "names": ["andrej-karpathy-skills", "karpathy-guidelines"]
+  },
+  {
+   "repo": "dietrichgebert/ponytail",
+   "origin": true,
+   "top": true,
+   "names": ["ponytail", "ponytail-audit", "ponytail-debt", "ponytail-gain", "ponytail-help", "ponytail-review", "ponytail-task-to-pr"]
+  },
+  {
+   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "origin": true,
+   "top": true,
+   "names": ["banner-design", "brand", "design", "design-system", "slides", "ui-styling", "ui-ux-pro-max", "ui-ux-pro-max-skill"]
+  },
+  {
+   "repo": "juliusbrussee/caveman",
+   "origin": true,
+   "top": true,
+   "names": ["cavecrew", "caveman", "caveman-commit", "caveman-compress", "caveman-discover", "caveman-evidence-review", "caveman-explore", "caveman-help", "caveman-learn", "caveman-manage", "caveman-optimize", "caveman-review", "caveman-setup", "caveman-stats", "investigate-first", "lean-build", "megacave", "migration", "safe-refactor", "surgical-patch", "ultracave", "verify-and-stop"]
+  },
+  {
+   "repo": "browser-use/browser-use",
+   "origin": true,
+   "top": true,
+   "names": ["browser-use", "cloud", "open-source", "qa", "remote-browser", "x402"]
+  },
+  {
+   "repo": "firecrawl/cli",
+   "origin": true,
+   "top": true,
+   "names": ["firecrawl", "firecrawl-agent", "firecrawl-alexandria", "firecrawl-crawl", "firecrawl-developer-index", "firecrawl-download", "firecrawl-interact", "firecrawl-map", "firecrawl-monitor", "firecrawl-parse", "firecrawl-research-index", "firecrawl-scrape", "firecrawl-search"]
+  },
+  {
+   "repo": "resend/resend-skills",
+   "origin": true,
+   "top": true,
+   "names": ["agent-email-inbox", "email-best-practices", "react-email", "resend", "resend-cli", "resend-skills"]
+  },
+  {
+   "repo": "elevenlabs/skills",
+   "origin": true,
+   "top": true,
+   "names": ["agents", "dubbing", "migration", "music", "onboarding", "realtime", "setup-api-key", "sound-effects", "speech-engine", "speech-to-text", "text-to-speech", "voice-changer", "voice-isolator"]
+  },
+  {
+   "repo": "dammyjay93/interface-design",
+   "names": ["interface-design"]
+  },
+  {
+   "repo": "obsidianmd/obsidian-skills",
+   "origin": true,
+   "top": true,
+   "names": ["defuddle", "json-canvas", "knap", "obsidian", "obsidian-bases", "obsidian-cli", "obsidian-headless", "obsidian-markdown"]
+  },
+  {
+   "repo": "softaworks/agent-toolkit",
+   "names": ["agent-ascii-ui-mockup-generator", "agent-codebase-pattern-finder", "agent-communication-excellence-coach", "agent-general-purpose", "agent-md-refactor", "agent-mermaid-diagram-specialist", "agent-ui-ux-designer", "backend-to-frontend-handoff-docs", "c4-architecture", "codex", "command-codex-plan", "command-compose-email", "command-creator", "command-explain-changes-mental-model", "command-explain-pr-changes", "command-sync-branch", "command-sync-skills-readme", "command-viral-tweet", "commit-work", "crafting-effective-readmes", "daily-meeting-update", "database-schema-designer", "datadog-cli", "dependency-updater", "design-system-starter", "difficult-workplace-conversations", "domain-name-brainstormer", "draw-io", "excalidraw", "feedback-mastery", "frontend-to-backend-requirements", "game-changing-features", "gemini", "gepetto", "humanizer", "jira", "lesson-learned", "marp-slide", "meme-factory", "mermaid-diagrams", "mui", "naming-analyzer", "openapi-to-typescript", "perplexity", "plugin-forge", "professional-communication", "qa-test-planner", "react-dev", "react-useeffect", "reducing-entropy", "requirements-clarity", "session-handoff", "ship-learn-next", "skill-judge", "web-to-markdown", "writing-clearly-and-concisely"]
+  },
+  {
+   "repo": "addyosmani/agent-skills",
+   "origin": true,
+   "top": true,
+   "names": ["accessibility-engineering", "agent-skills", "api-and-interface-design", "browser-testing-with-devtools", "ci-cd-and-automation", "code-review-and-quality", "code-simplification", "constraint-driven-development", "context-engineering", "debugging-and-error-recovery", "deprecation-and-migration", "documentation-and-adrs", "doubt-driven-development", "frontend-ui-engineering", "git-workflow-and-versioning", "idea-refine", "incremental-implementation", "interview-me", "observability-and-instrumentation", "performance-optimization", "planning-and-task-breakdown", "security-and-hardening", "shipping-and-launch", "source-driven-development", "spec-driven-development", "test-driven-development", "using-agent-skills"]
+  },
+  {
+   "repo": "coreyhaines31/marketingskills",
+   "origin": true,
+   "top": true,
+   "names": ["ab-testing", "ad-creative", "ads", "ai-seo", "analytics", "aso", "attribution", "churn-prevention", "co-marketing", "cold-email", "community-marketing", "competitor-profiling", "competitors", "content-strategy", "conversion-tracking", "copy-editing", "copywriting", "cro", "customer-research", "directory-submissions", "emails", "events", "free-tools", "image", "influencer-marketing", "launch", "lead-magnets", "link-building", "marketing-council", "marketing-ideas", "marketing-loops", "marketing-plan", "marketing-psychology", "marketing-skills", "marketingskills", "offers", "onboarding", "paywalls", "popups", "pricing", "product-marketing", "programmatic-seo", "prospecting", "public-relations", "referrals", "reverse-engineer-marketing", "revops", "sales-enablement", "schema", "seo-audit", "signup", "site-architecture", "sms", "social", "video"]
+  },
+  {
+   "repo": "wshobson/agents",
+   "names": ["accessibility-compliance", "agent-orchestration", "agent-teams", "ai-debt-detector", "airflow-dag-patterns", "angular-migration", "anti-reversing-techniques", "api-design-principles", "api-scaffolding", "api-testing-observability", "application-performance", "architecture-decision-records", "architecture-patterns", "arm-cortex-microcontrollers", "async-python-patterns", "attack-tree-construction", "auth-implementation-patterns", "avoid-ai-writing", "backend-api-security", "backend-development", "backtesting-frameworks", "bash-defensive-patterns", "bats-testing-patterns", "bazel-build-optimization", "before-you-build", "billing-automation", "binary-analysis-patterns", "block-no-verify", "block-no-verify-hook", "blockchain-web3", "business-analytics", "c4-architecture", "changelog-automation", "checkpoint-promotion", "cicd-automation", "cloud-infrastructure", "code-documentation", "code-refactoring", "code-review-excellence", "codebase-cleanup", "competitive-landscape", "comprehensive-review", "conductor", "connectivity-triage", "content-marketing", "context-driven-development", "context-management", "cost-optimization", "cqrs-implementation", "customer-sales-automation", "data-engineering", "data-quality-frameworks", "data-storytelling", "data-validation-suite", "database-cloud-optimization", "database-design", "database-migration", "database-migrations", "dataset-curation", "dbt-transformation-patterns", "debugging-strategies", "debugging-toolkit", "defi-protocol-templates", "dependency-management", "dependency-upgrade", "deployment-pipeline-design", "deployment-strategies", "deployment-validation", "design-system-patterns", "developer-essentials", "dgx-spark-ops", "distributed-debugging", "distributed-tracing", "documentation-generation", "documentation-standards", "dotnet-backend-patterns", "dotnet-contribution", "e2e-testing-patterns", "embedding-strategies", "employment-contract-templates", "error-debugging", "error-diagnostics", "error-handling-patterns", "eval-harness-first", "evaluation-methodology", "event-store-design", "fastapi-templates", "file-conversion", "finetuning-method-selection", "forecast-audit", "framework-migration", "frontend-mobile-development", "frontend-mobile-security", "full-stack-orchestration", "functional-programming", "game-development", "gdpr-data-handling", "git-advanced-workflows", "git-pr-workflows", "github-actions-templates", "gitlab-ci-patterns", "gitops-workflow", "go-concurrency-patterns", "godot-gdscript-patterns", "grafana-dashboards", "grounded-vault", "grpo-rlvr-training", "hads", "helm-chart-scaffolding", "hermes-tweet", "hr-legal-compliance", "hybrid-cloud-networking", "hybrid-search-implementation", "incident-response", "incident-runbook-templates", "interaction-design", "istio-traffic-management", "javascript-testing-patterns", "javascript-typescript", "julia-development", "jvm-languages", "k8s-manifest-generator", "k8s-security-policies", "kpi-dashboard-design", "kubernetes-operations", "langchain-architecture", "linkerd-patterns", "llm-application-dev", "llm-evaluation", "llm-finetuning", "lora-qlora-recipes", "machine-learning-ops", "market-sizing-analysis", "memory-forensics", "memory-safety-patterns", "microservices-patterns", "ml-pipeline-workflow", "mobile-android-design", "mobile-ios-design", "modern-javascript-patterns", "monorepo-management", "motion-design", "mtls-configuration", "multi-cloud-architecture", "multi-platform-apps", "multi-reviewer-patterns", "nextjs-app-router-patterns", "nft-standards", "nodejs-backend-patterns", "nx-workspace-patterns", "observability-monitoring", "on-call-handoff-patterns", "openapi-spec-generation", "operating-kit", "parallel-debugging", "parallel-feature-development", "payment-processing", "paypal-integration", "pci-compliance", "performance-testing-review", "plugin-eval", "postgresql-table-design", "postmortem-writing", "pptx-deck-context", "pptx-deck-creation", "pptx-quality-gates", "pptx-reference-deck-analysis", "pptx-slide-specification", "pptx-visual-assets", "preference-optimization", "projection-patterns", "prometheus-configuration", "prompt-engineering-patterns", "protect-mcp", "protect-mcp-setup", "protocol-reverse-engineering", "python-anti-patterns", "python-background-jobs", "python-code-style", "python-configuration", "python-design-patterns", "python-development", "python-error-handling", "python-observability", "python-packaging", "python-performance-optimization", "python-project-structure", "python-resilience", "python-resource-management", "python-testing-patterns", "python-type-safety", "quantitative-trading", "quantized-export", "rag-implementation", "react-modernization", "react-native-architecture", "react-native-design", "react-state-management", "recsys-pipeline-architect", "responsive-design", "reverse-engineering", "review-agent-governance", "review-agent-setup", "risk-metrics-calculation", "rust-async-patterns", "saga-orchestration", "sast-configuration", "scan", "screen-reader-testing", "secrets-management", "security-compliance", "security-requirement-extraction", "security-scanning", "seo-analysis-monitoring", "seo-content-creation", "seo-technical-optimization", "service-mesh-observability", "session-guard", "shell-scripting", "shellcheck-configuration", "ship-mate", "shot-sheet-qc", "signed-audit-trails", "signed-audit-trails-recipe", "similarity-search-patterns", "skill-forge-essentials", "slo-implementation", "social-evidence-research", "social-publishing", "solidity-security", "spark-environment-setup", "spark-memory-thermal-ops", "spark-optimization", "spark-training-gotchas", "sql-optimization-patterns", "startup-business-analyst", "startup-financial-modeling", "startup-metrics-framework", "stride-analysis-patterns", "stripe-integration", "superself", "systems-programming", "tailwind-design-system", "task-coordination-strategies", "tdd-workflows", "team-collaboration", "team-communication-protocols", "team-composition-analysis", "team-composition-patterns", "temporal-python-testing", "terraform-module-library", "threat-mitigation-mapping", "trace-to-training-data", "track-management", "turborepo-caching", "typescript-advanced-types", "ui-design", "unit-testing", "unity-ecs-patterns", "uv-package-manager", "vector-index-tuning", "vision-sft", "visual-design-foundations", "visual-edit-precision", "wcag-audit-patterns", "web-component-design", "web-scripting", "web3-testing", "workflow-orchestration-patterns", "workflow-patterns"]
+  },
+  {
+   "repo": "callstackincubator/agent-skills",
+   "origin": true,
+   "top": true,
+   "names": ["assess-react-native-migration", "building-react-native-apps", "create-react-native-library", "github-actions", "migrating-to-react-native", "react-native-best-practices", "react-native-brownfield-migration", "react-native-tv-best-practices", "react-navigation", "testing-react-native-apps", "upgrading-react-native", "writing-user-docs"]
+  },
+  {
+   "repo": "graphify-labs/graphify",
+   "top": true,
+   "names": ["graphify"]
+  },
+  {
+   "repo": "garrytan/gstack",
+   "origin": true,
+   "top": true,
+   "names": ["autoplan", "benchmark", "benchmark-models", "browse", "build-check", "canary", "captain", "careful", "ci-audit", "codex", "complexity-killer", "context-restore", "context-save", "design-consultation", "design-html", "design-motion", "design-shotgun", "design-taste", "deslop-shared-libs", "devex-review", "diagram", "digital-twin", "document-generate", "document-release", "eval-plan", "freeze", "gstack", "gstack-openclaw-ceo-review", "gstack-openclaw-office-hours", "gstack-openclaw-retro", "gstack-plan", "gstack-review", "gstack-ship", "gstack-upgrade", "guard", "hackernews-frontpage", "health", "ios-clean", "ios-design-review", "ios-fix", "ios-qa", "ios-sync", "land-and-deploy", "landing-report", "learn", "make-pdf", "merge-queue", "modernize", "office-hours", "open-gstack-browser", "pair-agent", "plan-ceo-review", "plan-design-review", "plan-devex-review", "plan-eng-review", "plan-tune", "port", "retro", "review", "runaway-stopper", "scrape", "setup-browser-cookies", "setup-deploy", "setup-gbrain", "ship", "skillify", "sync-gbrain", "test-audit", "ubicloud", "unfreeze", "write-skill"]
+  },
+  {
+   "repo": "leonxlnx/taste-skill",
+   "origin": true,
+   "top": true,
+   "names": ["brand-mark", "character", "data-picture", "design-taste-frontend", "illustrate", "image-direction", "index", "mascot", "objects", "operations", "photographic", "print", "signal", "space", "taste-brand-mark", "taste-copywriting", "taste-data-picture", "taste-illustrate", "taste-image-direction", "taste-mascot", "taste-skill", "taste-style-character", "taste-style-index", "taste-style-objects", "taste-style-operations", "taste-style-photographic", "taste-style-print", "taste-style-signal", "taste-style-space", "taste-style-type", "taste-style-workspace", "type", "workspace"]
+  },
+  {
+   "repo": "pbakaus/impeccable",
+   "origin": true,
+   "top": true,
+   "names": ["impeccable", "plugin"]
+  },
+  {
+   "repo": "thedotmack/claude-mem",
+   "origin": true,
+   "top": true,
+   "names": ["2026", "agent-cost-report", "babysit", "backup-setup", "build", "build-and-release", "ccs-align", "childhood", "claude-mem", "claude-mem-install", "cloud-sync", "cmem-pro", "codex-setup", "cowork", "design-is", "do", "gbrain", "handoff", "host-observer", "how-it-works", "install", "knowledge-agent", "learn-codebase", "make-plan", "mem-search", "mem-setup", "memory", "mode-creator", "oh-my-issues", "openclaw", "owner-goals", "pathfinder", "plugin", "release", "repo-index-trace", "request-progress", "screenpipe", "set-mode", "smart-explore", "standup", "timeline-report", "top-of-mind", "version-bump", "weekly-digests", "what-the", "wowerpoint"]
+  },
+  {
+   "repo": "tt-a1i/archify",
+   "top": true,
+   "names": ["archify", "archify-pr"]
+  },
+  {
+   "repo": "heygen-com/hyperframes",
+   "origin": true,
+   "top": true,
+   "names": ["agent-wrapped", "canopy-part-title", "code-slice-hero", "cuboid-carousel", "docs", "figma", "frost-sequence-camera-orbit", "glass-shard-title", "hyperframes", "hyperframes-cli", "hyperframes-docs", "hyperframes-registry", "media-use", "orbit-card", "remotion-to-hyperframes", "reverse-any-video", "skills", "slideshow", "style-sampling", "wireframe-portal-title"]
+  },
+  {
+   "repo": "nexu-io/open-design",
+   "names": ["8-bit-orbit-video-template", "ad-creative", "after-hours-editorial-template", "agent-browser", "ai-music-album", "algorithmic-art", "animate", "apple-hig", "article-magazine", "artifacts-builder", "aster-atelier", "atelier-zero-image-generation-prompt-pack-mrrxpegw", "audio-jingle", "blog-post", "brainstorming", "brand-extract", "brand-guidelines", "brandkit", "brutalist-skill", "build-test", "canvas-design", "card-twitter", "card-xiaohongshu", "chat-motion-overlay", "claude-agent-lab", "clinical-case-report", "clone-audit-mrlv3nl4", "code-import", "codex-interactive-capability-map", "color-expert", "community-import-smoke-test", "community-registry-starter", "competitive-ads-extractor", "contact-widget", "copywriting", "creative-director", "critique", "critique-theater", "d3-visualization", "dashboard", "data-report", "dating-web", "dcf-valuation", "deck-guizang-editorial", "deck-open-slide-canvas", "deck-swiss-international", "deep-think-maximum-cognitive-effort-protocol-mq8kvw92", "design-brief", "design-consultation", "design-extract", "design-md", "design-review", "design-system-source-context-mr0bb87z", "design-taste-frontend", "design-taste-frontend-v1", "diff-review", "digital-eguide", "digits-fintech-swiss-template", "direction-picker", "discovery-question-form", "distilbook-explainer", "doc", "doc-kami-parchment", "docs-page", "docx", "domain-name-brainstormer", "ecommerce-image-workflow", "editorial-burgundy-principles-template", "email-marketing", "emil-design-eng", "emilkowalski-motion", "eng-runbook", "enhance-prompt", "export-download-debugging", "fal-3d", "fal-generate", "fal-image-edit", "fal-kling-o3", "fal-lip-sync", "fal-realtime", "fal-restore", "fal-train", "fal-tryon", "fal-upscale", "fal-video-edit", "fal-vision", "faq-page", "field-notes-editorial-template", "figma-code-connect-components", "figma-create-design-system-rules", "figma-create-new-file", "figma-extract", "figma-generate-design", "figma-generate-library", "figma-implement-design", "figma-use", "finance-report", "flowai-live-dashboard-template", "flutter-animating-apps", "frame-bold-poster", "frame-bold-signal", "frame-build-minimal", "frame-creative-voltage", "frame-data-chart-nyt", "frame-data-rollup", "frame-decision-tree", "frame-electric-studio", "frame-flowchart-sticky", "frame-glitch-title", "frame-kinetic-type", "frame-light-leak-cinema", "frame-liquid-bg-hero", "frame-logo-outro", "frame-macos-notification", "frame-nyt-graph", "frame-pentagram-stat", "frame-play-mode", "frame-product-promo", "frame-product-promo-30s", "frame-swiss-grid", "frame-takram-organic", "frame-vignelli", "frame-warm-grain", "frontend-design", "frontend-dev", "frontend-skill", "frontend-slides", "fs-creative-voltage", "fs-editorial-forest", "fs-electric-studio", "fs-emerald-editorial", "fs-notebook-tabs", "full-output-enforcement", "full-page-screenshot", "g2-design-system-ui-kit-mqgbmh2w", "gamified-app", "gif-sticker-maker", "github-dashboard", "gpt-taste", "gpt-tasteskill", "gsap-core", "gsap-frameworks", "gsap-performance", "gsap-plugins", "gsap-react", "gsap-scrolltrigger", "gsap-timeline", "gsap-utils", "guizang-ppt", "hallmark", "hand-drawn-diagrams", "handoff", "hatch-pet", "high-end-visual-design", "hps-academic-paper", "hps-bauhaus", "hps-memphis-pop", "hps-retro-tv", "hps-true-blueprint", "hps-y2k-chrome", "hr-onboarding", "html-ppt", "html-ppt-course-module", "html-ppt-graphify-dark-graph", "html-ppt-hermes-cyber-terminal", "html-ppt-knowledge-arch-blueprint", "html-ppt-obsidian-claude-gradient", "html-ppt-pitch-deck", "html-ppt-presenter-mode", "html-ppt-presenter-mode-reveal", "html-ppt-product-launch", "html-ppt-retro-quarterly-review", "html-ppt-taste-brutalist", "html-ppt-taste-editorial", "html-ppt-tech-sharing", "html-ppt-testing-safety-alert", "html-ppt-weekly-report", "html-ppt-xhs-pastel-card", "html-ppt-xhs-white-editorial", "html-ppt-zhangzara-8-bit-orbit", "html-ppt-zhangzara-biennale-yellow", "html-ppt-zhangzara-block-frame", "html-ppt-zhangzara-blue-professional", "html-ppt-zhangzara-bold-poster", "html-ppt-zhangzara-broadside", "html-ppt-zhangzara-capsule", "html-ppt-zhangzara-cartesian", "html-ppt-zhangzara-cobalt-grid", "html-ppt-zhangzara-coral", "html-ppt-zhangzara-creative-mode", "html-ppt-zhangzara-daisy-days", "html-ppt-zhangzara-editorial-tri-tone", "html-ppt-zhangzara-grove", "html-ppt-zhangzara-long-table", "html-ppt-zhangzara-mat", "html-ppt-zhangzara-monochrome", "html-ppt-zhangzara-neo-grid-bold", "html-ppt-zhangzara-peoples-platform", "html-ppt-zhangzara-pin-and-paper", "html-ppt-zhangzara-pink-script", "html-ppt-zhangzara-playful", "html-ppt-zhangzara-raw-grid", "html-ppt-zhangzara-retro-windows", "html-ppt-zhangzara-retro-zine", "html-ppt-zhangzara-sakura-chroma", "html-ppt-zhangzara-scatterbrain", "html-ppt-zhangzara-signal", "html-ppt-zhangzara-soft-editorial", "html-ppt-zhangzara-stencil-tablet", "html-ppt-zhangzara-studio", "html-ppt-zhangzara-vellum", "huashu-annual-letter", "huashu-art-motion", "huashu-bento-insight", "huashu-golden-circle", "huashu-keynote-black", "huashu-luxe-whitespace", "huashu-pentagram-grid", "huashu-slides", "huashu-sparkline-arc", "huashu-takram-soft-tech", "humanize-ppt", "hyperframes", "ib-pitch-book", "image-enhancer", "image-poster", "image-to-code", "image-to-code-skill", "imagegen", "imagegen-frontend-mobile", "imagegen-frontend-web", "imagen", "impeccable-design-polish", "import-smoke-test", "industrial-brutalist-ui", "invoice", "kami-deck", "kami-landing", "kanban-board", "last30days", "library-curator", "live-artifact", "live-dashboard", "login-flow", "magazine-poster", "magazine-web-ppt", "marketing-psychology", "meeting-notes", "mind-clarity-journey", "minimalist-skill", "minimalist-ui", "minimax-docx", "minimax-pdf", "mobile-app", "mobile-onboarding", "mockup-device-3d", "motion-claude-agent-lab", "motion-claude-design-team", "motion-design", "motion-distilbook-explainer", "motion-flowdrive-motion-reel", "motion-frames", "motion-future", "motion-kinetic-motion-designer", "motion-lab", "motion-mind-clarity-journey", "motion-opus-design-lab", "motion-product-promo", "motion-prompt-motion-gallery", "motion-semantic-color-stripes", "motion-showreel", "motion-sky-water-tessellation", "motion-superx-audience-growth", "motion-tixfox-ticket-promo", "motion-ui-morph", "motion-visual-lesson", "motion-windows-studio-launch", "nanobanana-ppt", "od-code-migration", "od-default", "od-design-refine", "od-figma-migration", "od-media-generation", "od-new-generation", "od-next-media-inputs", "od-next-strategy", "od-nextjs-export", "od-plugin-authoring", "od-plugin-contribute-open-design", "od-plugin-publish-github", "od-react-export", "od-share-to-community", "od-tune-collab", "od-vue-export", "od-web-effect-extractor", "oil-motion", "open-design", "open-design-homepage", "open-design-landing", "open-design-landing-deck", "orbit-general", "orbit-github", "orbit-gmail", "orbit-linear", "orbit-notion", "output-skill", "patch-edit", "paywall-upgrade-cro", "pdf", "pixelbin-media", "plan-design-review", "platform-design", "pm-spec", "poster-hero", "ppt-keynote", "pptx", "pptx-generator", "pptx-html-fidelity-audit", "pr-feedback-quality-gate", "pricing-page", "prompt-motion-gallery", "redesign-existing-projects", "redesign-skill", "reference-design-contract", "registry-starter", "release-notes-one-pager", "remotion", "replicate", "replit-deck", "research-decision-room", "resume-modern", "review-animations", "rewrite-plan", "saas-landing", "saas-landing-skill", "screenshot", "screenshots-marketing", "shadcn-ui", "shader-dev", "simple-deck", "sky-water-tessellation", "slack-gif-creator", "slides", "social-carousel", "social-media-dashboard", "social-media-matrix-tracker-template", "social-reddit-card", "social-spotify-card", "social-x-post-card", "soft-skill", "sora", "speech", "sprite-animation", "stitch-design-taste", "stitch-loop", "stitch-skill", "superx-audience-growth", "swiftui-design", "swiss-creative-mode-template", "swiss-user-research-video-template", "taste-skill", "taste-skill-v1", "team-okrs", "theme-factory", "threejs", "todo-write", "token-map", "trading-analysis-dashboard-template", "tweaks", "ui-animation", "ui-skills", "ui-ux-pro-max", "ve-midnight-editorial", "ve-terminal-mono", "velar-luxury-real-estate", "venice-audio-music", "venice-audio-speech", "venice-image-edit", "venice-image-generate", "venice-video", "vfx-text-cursor", "video-downloader", "video-hyperframes", "video-shortform", "video-template-frame-bold-poster", "video-template-frame-bold-signal", "video-template-frame-build-minimal", "video-template-frame-creative-voltage", "video-template-frame-data-chart-nyt", "video-template-frame-data-rollup", "video-template-frame-decision-tree", "video-template-frame-electric-studio", "video-template-frame-glitch-title", "video-template-frame-kinetic-type", "video-template-frame-light-leak-cinema", "video-template-frame-liquid-bg-hero", "video-template-frame-logo-outro", "video-template-frame-nyt-graph", "video-template-frame-pentagram-stat", "video-template-frame-play-mode", "video-template-frame-product-promo", "video-template-frame-product-promo-30s", "video-template-frame-swiss-grid", "video-template-frame-takram-organic", "video-template-frame-vignelli", "video-template-frame-warm-grain", "video-template-vfx-text-cursor", "waitlist-page", "web-artifacts-builder", "web-clone", "web-design-guidelines", "web-prototype", "web-prototype-taste-brutalist", "web-prototype-taste-editorial", "web-prototype-taste-soft", "webgl-aurora-veil", "webgl-caustic-pool", "webgl-depth-gallery", "webgl-distortion-grain", "webgl-experience", "webgl-halftone-drift", "webgl-holographic-foil", "webgl-horizontal-parallax", "webgl-liquid-iridescence", "webgl-liquid-metal", "webgl-neon-grid", "webgl-particle-galaxy", "webgl-pixel-reveal-gallery", "webgl-raymarched-hero", "webgl-voronoi-cells", "weekly-update", "weread-year-in-review-video-template", "wireframe-annotated", "wireframe-greybox", "wireframe-mobile-flow", "wireframe-sketch", "worker-visualizer", "wpds", "writing-guidelines", "x-research", "youtube-clipper"]
+  },
+  {
+   "repo": "knowifylab/understand-anything",
+   "top": true,
+   "names": ["understand", "understand-anything", "understand-anything-plugin", "understand-chat", "understand-dashboard", "understand-diff", "understand-domain", "understand-explain", "understand-figma", "understand-knowledge", "understand-onboard", "understand-publish"]
+  },
+  {
+   "repo": "career-ops-hq/career-ops",
+   "top": true,
+   "names": ["apify", "career-ops", "career-ops-plugin-apify", "career-ops-plugin-gmail", "career-ops-plugin-notion", "claude-directory", "gmail", "h1b-sponsor", "notion"]
+  },
+  {
+   "repo": "mvanhorn/last30days-skill",
+   "top": true,
+   "names": ["last30days", "last30days-skill"]
+  },
+  {
+   "repo": "blader/humanizer",
+   "origin": true,
+   "top": true,
+   "names": ["humanizer"]
+  },
+  {
+   "repo": "cathrynlavery/diagram-design",
+   "top": true,
+   "names": ["diagram-design"]
+  },
+  {
+   "repo": "emilkowalski/skills",
+   "origin": true,
+   "top": true,
+   "names": ["animate", "animate-expo", "animation-performance", "animation-vocabulary", "apple-design", "ask-emil", "ask-sonner", "break-ui", "choreograph", "emil", "emil-design-eng", "find-animation-opportunities", "fix-layout-shift", "gestures", "improve-animations", "interrupt-ui", "learn-taste", "mobile-native", "pick-ui-library", "prototype", "remove-animations", "review-animations", "skills", "ui-research", "write-swift"]
+  },
+  {
+   "repo": "ayghri/i-have-adhd",
+   "top": true,
+   "names": ["i-have-adhd"]
+  },
+  {
+   "repo": "k-dense-ai/scientific-agent-skills",
+   "names": ["13c-metabolic-flux", "adaptyv", "aeon", "alphagenome", "analytical-method-validation", "anndata", "arbor", "arboreto", "astropy", "autoskill", "benchling-integration", "bgpt-paper-search", "bids", "biopython", "bioservices", "bulk-rnaseq", "cantera", "cellprofiler", "cellxgene-census", "cirq", "citation-management", "clinical-decision-support", "clinical-reports", "cobrapy", "consciousness-council", "dask", "database-lookup", "datalad", "datamol", "deepchem", "deepspot-m", "deeptools", "depmap", "dhdna-profiler", "diffdock", "dnanexus-integration", "esm", "etetoolkit", "exa-search", "experimental-design", "exploratory-data-analysis", "fictiv", "flowio", "flowkit", "fluidsim", "folklore-variant-evidence", "generate-image", "geniml", "genomic-coordinates", "genomic-intelligence", "geomaster", "geopandas", "get-available-resources", "gget", "ginkgo-cloud-lab", "glycoengineering", "gtars", "histolab", "hugging-science", "hypogenic", "hypothesis-generation", "imaging-data-commons", "infographics", "iso-standards-readiness", "lab-hardware-cad", "labarchive-integration", "lamindb", "latchbio-integration", "latex-posters", "liteparse", "literature-review", "mageck", "marine-carbonate-chemistry", "markdown-mermaid-writing", "market-research-reports", "markitdown", "matchms", "matlab", "matplotlib", "medchem", "modal", "molecular-dynamics", "molfeat", "ncats-arax", "networkx", "neurokit2", "neuropixels-analysis", "nextflow", "nmrglue", "nwb-conversion", "omero-integration", "onekgpd", "ontology-term-resolution", "open-notebook", "openpiv", "opentrons-integration", "optimize-for-gpu", "pacsomatic", "paper-lookup", "paperclip", "paperzilla", "parallel-web", "pathml", "pathogen-variant-surveillance", "pathway-enrichment", "peer-review", "pennylane", "phylogenetics", "pi-agent", "pkpd-modeling", "polars", "polars-bio", "pptx-posters", "primekg", "primer-design", "protocolsio-integration", "pufferlib", "pybamm", "pycalphad", "pydeseq2", "pydicom", "pyhealth", "pylabrobot", "pymatgen", "pymc", "pymoo", "pyopenms", "pysam", "pytdc", "pytorch-lightning", "pyzotero", "qiime2-amplicon", "qiskit", "qutip", "rdkit", "relion", "relsa-severity-assessment", "research-grants", "research-lookup", "rowan", "scanpy", "scholar-evaluation", "scientific-brainstorming", "scientific-critical-thinking", "scientific-schematics", "scientific-slides", "scientific-visualization", "scientific-writing", "scikit-bio", "scikit-learn", "scikit-survival", "scvelo", "scvi-tools", "seaborn", "shap", "simpy", "stable-baselines3", "statistical-analysis", "statistical-power", "statsmodels", "sympy", "tamarind", "tellurium", "tiledbvcf", "timesfm-forecasting", "torch-geometric", "torchdrug", "transformers", "treatment-plans", "umap-learn", "uncertainty-and-units", "usfiscaldata", "vaex", "venue-templates", "waypoint-bio", "what-if-oracle", "zarr-python"]
+  },
+  {
+   "repo": "alibaba/open-code-review",
+   "top": true,
+   "names": ["claude-code", "open-code-review", "open-code-review-delegate"]
+  },
+  {
+   "repo": "mksglu/context-mode",
+   "top": true,
+   "names": ["claude-code", "context-mode", "ctx-doctor", "ctx-stats", "ctx-upgrade"]
+  },
+  {
+   "repo": "alchaincyf/nuwa-skill",
+   "top": true,
+   "names": ["andrej-karpathy-perspective", "elon-musk-perspective", "feynman-perspective", "huashu-nuwa", "ilya-sutskever-perspective", "mrbeast-perspective", "munger-perspective", "naval-perspective", "nuwa-skill", "paul-graham-perspective", "steve-jobs-perspective", "sun-yuchen-perspective", "taleb-perspective", "trump-perspective", "x-mastery-mentor", "zhang-yiming-perspective", "zhangxuefeng-perspective"]
+  },
+  {
+   "repo": "alchaincyf/huashu-design",
+   "top": true,
+   "names": ["huashu-design"]
+  },
+  {
+   "repo": "virgiliojr94/book-to-skill",
+   "top": true,
+   "names": ["book-to-skill"]
+  },
+  {
+   "repo": "op7418/guizang-ppt-skill",
+   "top": true,
+   "names": ["guizang-ppt-skill"]
+  },
+  {
+   "repo": "alirezarezvani/claude-skills",
+   "names": ["a11y-audit", "ab-test-setup", "access-lifecycle", "ad-creative", "adversarial-reviewer", "aeo", "agent-decision-receipts", "agent-designer", "agent-harness", "agent-launcher", "agent-launcher-orchestrator", "agent-launcher-skills", "agent-memory", "agent-protocol", "agent-regression-evals", "agent-run-forensics", "agent-workflow-designer", "agenthub", "agile-product-owner", "ai-act-readiness", "ai-decision-authority", "ai-security", "aims-audit", "analytics-tracking", "andreessen", "api-design-reviewer", "api-test-suite-builder", "app-store-optimization", "apple-hig-expert", "ar-loop", "ar-resume", "ar-run", "ar-status", "arquiteto-de-empresa", "atlassian-admin", "atlassian-templates", "autoresearch-agent", "aws-solution-architect", "azure-cloud-architect", "behuman", "board", "board-deck-builder", "board-meeting", "board-prep", "boardroom", "book-to-skill", "boost-asio-pro", "brand-guidelines", "brief", "browser-automation", "browserstack", "business-growth", "business-growth-skills", "business-investment-advisor", "business-name-fit", "business-operations", "business-operations-skills", "c-level-advisor", "c-level-agents", "c-level-skills", "caio-review", "campaign-analytics", "capa-officer", "capacity-planner", "capture", "capture-skill", "caveman", "cco-review", "cdo-review", "ceo-advisor", "cfo-advisor", "cfo-review", "challenge", "change-management", "changelog-generator", "channel-economics", "chaos-engineering", "chief-ai-officer-advisor", "chief-customer-officer-advisor", "chief-data-officer-advisor", "chief-of-staff", "chro-advisor", "churn-prevention", "ci-cd-pipeline-builder", "cinematic-shot-prompting", "ciso-advisor", "ciso-review", "claude-coach", "clinical-research", "cloud-finops", "cloud-security", "cmmc-readiness", "cmo-advisor", "cmo-review", "code-reviewer", "code-to-prd", "code-tour", "codebase-onboarding", "coding-agent-rollout", "cold-email", "collab-proof", "commercial", "commercial-forecaster", "commercial-policy", "commercial-skills", "commit-craft", "company-os", "competitive-intel", "competitive-teardown", "competitor-alternatives", "compliance-os", "compliance-readiness", "compliance-team-eu-ai-act", "compliance-team-iso42001", "confluence-expert", "content-creator", "content-humanizer", "content-production", "content-strategy", "context-engine", "contract-and-proposal-writer", "coo-advisor", "copy-editing", "copywriting", "coverage", "cpo-advisor", "cpo-review", "cra-readiness", "cro-advisor", "cro-review", "cross-eval", "cs-onboard", "cto-advisor", "cto-review", "culture-architect", "customer-success-manager", "data-quality-auditor", "database-designer", "database-schema-designer", "deal-desk", "decide", "decision-logger", "deep-learning-book", "deep-work", "deepread", "demo-video", "dependency-auditor", "design-qa", "design-system", "docker-development", "dora-readiness", "dossier", "email", "email-pair", "email-sequence", "email-template-builder", "embedded-iot-mentor", "engineering", "engineering-advanced-skills", "engineering-skills", "engineering-team", "env-secrets-manager", "epic-design", "eu-ai-act-specialist", "eval", "execute", "executive-mentor", "experiment-designer", "extract", "fable-goal", "fda-consultant-specialist", "fda-qsr-audit-prep", "feature-flags-architect", "figure-view", "finance", "finance-skills", "financial-analyst", "fix", "focused-fix", "form-cro", "founder-coach", "founder-mode", "free-tool-strategy", "freeze", "full-page-screenshot", "game-universe-studio", "gc-review", "gcp-cloud-architect", "gdpr-audit-prep", "gdpr-dsgvo-expert", "general-counsel-advisor", "generate", "git-worktree-manager", "google-workspace-cli", "grade-iterate", "grants", "grill-me", "grill-with-docs", "handoff", "handoff-engineering", "handoff-productivity", "hard-call", "helm-chart-builder", "hivemind", "hub-init", "hub-run", "hub-status", "human-gate", "i18n-localization", "inbox-setup", "inbox-triage", "incident-commander", "incident-response", "information-security-manager-iso27001", "internal-comms", "internal-narrative", "interview", "interview-mapper", "interview-system-designer", "intl-expansion", "isms-audit-expert", "iso13485-audit-prep", "iso27001-audit-prep", "iso42001-specialist", "jira-expert", "karpathy-coder", "knowledge-ops", "kubernetes-operator", "landing", "landing-page-generator", "launch-strategy", "linkedin", "linkedin-analytics", "linkedin-content", "linkedin-engagement", "linkedin-profile", "linkedin-skills", "linkedin-strategy", "litreview", "llm-cost-optimizer", "llm-wiki", "local-seo-manager", "loop-library", "ma-playbook", "markdown-html", "markdown-html-orchestrator", "markdown-html-skills", "market-research", "marketing-context", "marketing-demand-acquisition", "marketing-ideas", "marketing-ops", "marketing-psychology", "marketing-skill", "marketing-skills", "marketing-strategy-pmm", "mcp-oauth-triage", "mcp-server-builder", "md-document", "md-review", "md-slides", "mdr-745-specialist", "medical-device-software", "meeting-analyzer", "meetings", "memory-engineering", "memory-review", "memory-status", "merge", "meta-research", "migrate", "migration-architect", "minimalist", "mobile-release", "monetize", "monorepo-navigator", "month-end-close", "ms365-tenant-manager", "named-persona-adversarial-review", "nis2-readiness", "notebooklm", "observability-designer", "office-hours", "onboard", "onboarding-cro", "org-health-diagnostic", "page-cro", "paid-ads", "partnerships-architect", "passive-deal-screener", "patent", "paywall-upgrade-cro", "performance-profiler", "playwright-pro", "pm-skills", "popup-cro", "post-mortem", "postmortem", "power-user-coach", "pr-review-expert", "pricing-strategist", "pricing-strategy", "process-mapper", "procurement-optimizer", "product-analytics", "product-discovery", "product-manager-toolkit", "product-research", "product-skills", "product-strategist", "product-team", "programmatic-seo", "project-management", "promote", "prompt-engineer-toolkit", "prompt-governance", "pulse", "pw", "pw-init", "pw-review", "qms-audit-expert", "quality-documentation-manager", "quality-manager-qmr", "quality-manager-qms-iso13485", "ra-qm-skills", "ra-qm-team", "rag-architect", "readme-polish", "red-green-proof", "red-team", "referral-program", "reflect", "reflect-skill", "regulatory-affairs-head", "remember", "report", "research", "research-finance", "research-ops", "research-ops-skills", "research-orchestrator", "research-summarizer", "revenue-operations", "rfp-responder", "risk-management-specialist", "roadmap-communicator", "roast", "run-without-you", "runbook-generator", "saas-metrics-coach", "saas-scaffolder", "sales-engineer", "sample-skill", "sample-text-processor", "scenario-war-room", "schema-markup", "scrum-master", "secrets-vault-manager", "security-guidance", "security-pen-testing", "self-eval", "self-improving-agent", "senior-architect", "senior-backend", "senior-computer-vision", "senior-data-engineer", "senior-data-scientist", "senior-devops", "senior-frontend", "senior-fullstack", "senior-ml-engineer", "senior-pm", "senior-prompt-engineer", "senior-qa", "senior-secops", "senior-security", "seo-audit", "session-handoff", "setup", "ship-gate", "si", "signup-flow-cro", "site-architecture", "skill-retro", "skill-security-auditor", "skill-tester", "skillopt-sleep", "slo-architect", "snowflake-development", "soc2-audit-prep", "soc2-compliance", "social-content", "social-media-analyzer", "social-media-manager", "source-audit", "spawn", "spec-driven-workflow", "spec-to-repo", "spinning-up-deep-rl", "sql-database-assistant", "stage-launch", "statistical-analyst", "stock-analysis", "strategic-alignment", "stress-test", "strict-api", "stripe-integration-expert", "support-ops", "swedish-mentor", "syllabus", "tc-tracker", "tdd-guide", "team-communications", "tech-debt-tracker", "tech-stack-evaluator", "terraform-patterns", "testrail", "threat-detection", "ui-design-system", "universal-scraping-architect", "ux-researcher-designer", "vendor-management", "video", "video-animatic", "video-beat-board", "video-conform", "video-content-strategist", "video-director", "video-studio", "vpe-advisor", "vpe-review", "webinar-marketing", "weekly-review", "workflow-builder", "wrap-up", "write-a-skill", "x-twitter-growth", "youtube-full", "zero-hallucination-coder"]
+  },
+  {
+   "repo": "phuryn/pm-skills",
+   "names": ["ab-test-analysis", "analyze-feature-requests", "ansoff-matrix", "beachhead-segment", "brainstorm-experiments-existing", "brainstorm-experiments-new", "brainstorm-ideas-existing", "brainstorm-ideas-new", "brainstorm-okrs", "business-model", "code-review", "cohort-analysis", "competitive-battlecard", "competitor-analysis", "create-prd", "customer-journey-map", "draft-nda", "dummy-dataset", "grammar-check", "growth-loops", "gtm-motions", "gtm-strategy", "ideal-customer-profile", "identify-assumptions-existing", "identify-assumptions-new", "intended-vs-implemented", "interview-script", "job-stories", "lean-canvas", "live-polls", "live-qa", "market-segments", "market-sizing", "marketing-ideas", "metrics-dashboard", "monetization-strategy", "north-star-metric", "opportunity-solution-tree", "outcome-roadmap", "pestle-analysis", "pm-ai-shipping", "pm-data-analytics", "pm-execution", "pm-go-to-market", "pm-market-research", "pm-marketing-growth", "pm-product-discovery", "pm-product-strategy", "pm-toolkit", "porters-five-forces", "positioning-ideas", "pre-mortem", "pricing-strategy", "prioritization-frameworks", "prioritize-assumptions", "prioritize-features", "privacy-policy", "product-name", "product-strategy", "product-vision", "release-notes", "retro", "review-resume", "sentiment-analysis", "shipping-artifacts", "sprint-plan", "sql-queries", "stakeholder-map", "startup-canvas", "strategy-red-team", "summarize-interview", "summarize-meeting", "survey-design", "swot-analysis", "test-scenarios", "user-personas", "user-segmentation", "user-stories", "value-prop-statements", "value-proposition", "wwas"]
+  },
+  {
+   "repo": "othmanadi/planning-with-files",
+   "top": true,
+   "names": ["planning-with-files", "planning-with-files-ar", "planning-with-files-de", "planning-with-files-es", "planning-with-files-zh", "planning-with-files-zht", "secure-planning-with-files", "skill"]
+  },
+  {
+   "repo": "jimliu/baoyu-skills",
+   "top": true,
+   "names": ["baoyu-article-illustrator", "baoyu-comic", "baoyu-compress-image", "baoyu-cover-image", "baoyu-danger-gemini-web", "baoyu-danger-x-to-markdown", "baoyu-diagram", "baoyu-electron-extract", "baoyu-format-markdown", "baoyu-image-gen", "baoyu-infographic", "baoyu-markdown-to-html", "baoyu-podcast-summary", "baoyu-post-to-wechat", "baoyu-post-to-weibo", "baoyu-post-to-x", "baoyu-skills", "baoyu-slide-deck", "baoyu-translate", "baoyu-url-to-markdown", "baoyu-wechat-summary", "baoyu-xhs-images", "baoyu-youtube-transcript"]
+  },
+  {
+   "repo": "latent-spaces/brag",
+   "origin": true,
+   "top": true,
+   "names": ["brag", "brag-slim"]
+  },
+  {
+   "repo": "kkkkhazix/khazix-skills",
+   "top": true,
+   "names": ["agent-cast", "aihot", "hv-analysis", "khazix-skills", "khazix-writer", "leader", "neat-freak", "storage-analyzer"]
+  },
+  {
+   "repo": "teng-lin/notebooklm-py",
+   "top": true,
+   "names": ["notebooklm", "notebooklm-py"]
+  },
+  {
+   "repo": "muratcankoylan/agent-skills-for-context-engineering",
+   "names": ["advanced-evaluation", "agent-skills-for-context-engineering", "bdi-mental-states", "book-sft-pipeline", "compaction-control-profiling", "comprehensive-research-agent", "context-compression", "context-degradation", "context-engineering-collection", "context-fundamentals", "context-optimization", "digital-brain", "digital-brain-skill", "evaluation", "evidence-reconciliation", "filesystem-context", "harness-engineering", "hosted-agents", "instruction-surface-security", "interleaved-thinking", "latent-briefing", "long-horizon-prompting", "memory-systems", "mid-run-steering", "multi-agent-patterns", "project-development", "reasoning-trace-optimizer", "release-handoff", "retrieval-diagnostics", "runtime-continuity", "self-improvement-loops", "self-managed-context", "template", "tool-design"]
+  },
+  {
+   "repo": "backnotprop/plannotator",
+   "names": ["diagram", "hook", "hook-run", "plannotator", "plannotator-annotate", "plannotator-compound", "plannotator-inbox", "plannotator-last", "plannotator-review", "plannotator-run", "plannotator-setup-goal", "plannotator-visual-explainer"]
+  },
+  {
+   "repo": "nidhinjs/prompt-master",
+   "names": ["prompt-master"]
+  },
+  {
+   "repo": "agricidaniel/claude-obsidian",
+   "names": ["autoresearch", "canvas", "claude-obsidian", "defuddle", "obsidian-bases", "obsidian-markdown", "save", "think", "wiki", "wiki-cli", "wiki-fold", "wiki-ingest", "wiki-lint", "wiki-mode", "wiki-query", "wiki-retrieve"]
+  },
+  {
+   "repo": "orchestra-research/ai-research-skills",
+   "names": ["0-autoresearch-skill", "a-evolve", "academic-plotting", "accelerate", "ai-research-skills", "ara-compiler", "ara-research-manager", "ara-rigor-reviewer", "audiocraft", "audiocraft-audio-generation", "autogpt", "autogpt-agents", "autoresearch", "awq", "awq-quantization", "axolotl", "bigcode-evaluation-harness", "bitsandbytes", "blip-2", "blip-2-vision-language", "brainstorming-research-ideas", "chroma", "clip", "compiler", "constitutional-ai", "cosmos-policy", "creative-thinking-for-research", "crewai", "crewai-multi-agent", "deepspeed", "distributed-llm-pretraining-torchtitan", "dspy", "evaluating-code-models", "evaluating-cosmos-policy", "evaluating-llms-harness", "evolving-ai-agents", "experiment-tracking-swanlab", "faiss", "fine-tuning-openvla-oft", "fine-tuning-serving-openpi", "fine-tuning-with-trl", "flash-attention", "gguf", "gguf-quantization", "gptq", "grpo-rl-training", "guidance", "hqq", "hqq-quantization", "huggingface-accelerate", "huggingface-tokenizers", "implementing-llms-litgpt", "instructor", "knowledge-distillation", "lambda-labs", "lambda-labs-gpu-cloud", "langchain", "langsmith", "langsmith-observability", "litgpt", "llama-cpp", "llama-factory", "llamaguard", "llamaindex", "llava", "lm-evaluation-harness", "long-context", "mamba", "mamba-architecture", "megatron-core", "miles", "miles-rl-training", "ml-paper-writing", "ml-training-recipes", "mlflow", "modal", "modal-serverless-gpu", "model-architecture", "model-merging", "model-pruning", "moe-training", "nanogpt", "nemo-curator", "nemo-evaluator", "nemo-evaluator-sdk", "nemo-guardrails", "nnsight", "nnsight-remote-interpretability", "openpi", "openrlhf", "openrlhf-training", "openvla-oft", "optimizing-attention-flash", "outlines", "peft", "peft-fine-tuning", "phoenix", "phoenix-observability", "pinecone", "presenting-conference-talks", "prompt-guard", "pytorch-fsdp2", "pytorch-lightning", "pyvene", "pyvene-interventions", "qdrant", "qdrant-vector-search", "quantizing-models-bitsandbytes", "ray-data", "ray-train", "research-manager", "rigor-reviewer", "rwkv", "rwkv-architecture", "saelens", "segment-anything", "segment-anything-model", "sentence-transformers", "sentencepiece", "serving-llms-vllm", "sglang", "simpo", "simpo-training", "skypilot", "skypilot-multi-cloud-orchestration", "slime", "slime-rl-training", "sparse-autoencoder-training", "speculative-decoding", "stable-diffusion", "stable-diffusion-image-generation", "swanlab", "systems-paper-writing", "tensorboard", "tensorrt-llm", "torchforge", "torchforge-rl-training", "torchtitan", "training-llms-megatron", "transformer-lens", "transformer-lens-interpretability", "trl-fine-tuning", "unsloth", "verl", "verl-rl-training", "vllm", "weights-and-biases", "whisper"]
+  },
+  {
+   "repo": "jeffallan/claude-skills",
+   "names": ["angular-architect", "api-designer", "architecture-designer", "atlassian-mcp", "chaos-engineer", "cli-developer", "cloud-architect", "code-documenter", "code-reviewer", "cpp-pro", "csharp-developer", "database-optimizer", "debugging-wizard", "devops-engineer", "django-expert", "django-storages-s3", "dotnet-core-expert", "embedded-systems", "fastapi-expert", "feature-forge", "fine-tuning-expert", "firebase-expert", "flask-expert", "flutter-expert", "fullstack-dev-skills", "fullstack-guardian", "game-developer", "golang-pro", "graphql-architect", "java-architect", "javascript-pro", "kotlin-specialist", "kubernetes-specialist", "laravel-specialist", "legacy-modernizer", "mcp-developer", "microservices-architect", "ml-pipeline", "monitoring-expert", "nestjs-expert", "nextjs-developer", "nuxt-expert", "pandas-pro", "php-pro", "playwright-expert", "playwright-recording-processor", "plugin", "postgres-pro", "prompt-engineer", "python-pro", "rag-architect", "rails-expert", "react-expert", "react-native-expert", "rust-engineer", "salesforce-developer", "secure-code-guardian", "security-reviewer", "shopify-expert", "spark-engineer", "spec-miner", "spring-boot-engineer", "sql-pro", "sre-engineer", "swift-expert", "terraform-engineer", "test-master", "the-fool", "typescript-pro", "vue-expert", "vue-expert-js", "websocket-engineer", "wordpress-pro"]
+  },
+  {
+   "repo": "tradermonty/claude-trading-skills",
+   "names": ["analysis", "backtest-expert", "backtesting", "breadth-chart-analyst", "breakout-breadth-analyzer", "breakout-trade-planner", "canslim-screener", "contrarian-setup-gate", "cot-contrarian-detector", "cross-sectional-edge-miner", "crypto-regime-analyzer", "data-quality-checker", "dividend-growth-pullback-screener", "dividend-growth-ranker", "downtrend-duration-analyzer", "drawdown-circuit-breaker", "dual-axis-skill-reviewer", "earnings-calendar", "earnings-trade-analyzer", "economic-calendar-fetcher", "edge-candidate-agent", "edge-concept-synthesizer", "edge-hint-extractor", "edge-pipeline-orchestrator", "edge-signal-aggregator", "edge-strategy-designer", "edge-strategy-reviewer", "event-edge-miner", "exit-manager", "exposure-coach", "failed-rally-screener", "finviz-screener", "ftd-detector", "futures-position-sizer", "fxmacrodata-calendar", "ibd-distribution-day-monitor", "institutional-flow-tracker", "kanchi-dividend-review-monitor", "kanchi-dividend-sop", "kanchi-dividend-us-tax-accounting", "macro-regime-detector", "manifoldbt-backtester", "market-breadth-analyzer", "market-environment-analysis", "market-news-analyst", "market-top-detector", "mt5-robot-tester", "news-reaction-failure-analyzer", "options-strategy-advisor", "pair-trade-screener", "parabolic-short-trade-planner", "pead-screener", "portfolio", "portfolio-manager", "position-sizer", "pre-trade-discipline-gate", "quant-method-selector", "relative-strength-ranker", "residual-edge-analyzer", "scenario-analyzer", "screeners", "sector-analyst", "signal-postmortem", "skill-designer", "skill-idea-miner", "skill-integration-tester", "stanley-druckenmiller-investment", "stockbee-20pct-study", "stockbee-episodic-pivot-analyzer", "stockbee-exhaustion-hammer-screener", "stockbee-momentum-burst-screener", "stockbee-setup-fluency-trainer", "strategy-pivot-designer", "strategy-portfolio-analyzer", "strategy-research-journal", "technical-analyst", "theme-detector", "trade-hypothesis-ideator", "trade-performance-coach", "trader-memory-core", "trading-skills-analysis", "trading-skills-backtesting", "trading-skills-navigator", "trading-skills-portfolio", "trading-skills-screeners", "trading-strategy-auditor", "uptrend-analyzer", "us-market-bubble-detector", "us-stock-analysis", "us-undervalued-growth-screener", "value-dividend-screener", "vcp-intraday-entry", "vcp-screener", "volatility-target-sizer", "weekly-performance-digest"]
+  },
+  {
+   "repo": "ryze-ai-adgent/marketing-engineering-skills",
+   "names": ["ab-test-analyzer", "account-structure-review", "ad-copy-variant-generator", "ad-extension-audit", "ad-spend-allocator", "agent-storefront-builder", "ai-visibility-audit", "anomaly-detection", "attribution-model-comparison", "audience-overlap-analysis", "bid-strategy-recommendations", "brand-answer-monitoring", "budget-scenario-planner", "campaign-naming-convention-builder", "channel-mix-optimizer", "citation-source-gap-finder", "client-report-narratives", "competitor-creative-analysis", "competitor-teardown", "content-aeo-optimizer", "content-repurposer", "conversion-path-analysis", "cpa-diagnostics", "creative-fatigue-detection", "customer-message-tester", "day-hour-performance-breakdown", "device-performance-split", "e2e-seo-assistant", "email-sequence-writer", "frequency-cap-recommendations", "geo-performance-analysis", "google-ads-audit", "icp-research-assistant", "keyword-cannibalization-check", "landing-page-audit", "linkedin-ads-audit", "linkedin-lead-magnet", "marketing-engineering-skills", "meta-ads-audit", "microsoft-ads-search-audit", "pacing-monitor", "performance-benchmarking", "programmatic-seo-builder", "programmatic-seo-playbook", "quality-score-breakdown", "reddit-ads-audit", "retargeting-window-analysis", "roas-forecasting", "search-term-mining", "small-creator-finder", "tiktok-ads-audit", "ugc-ad-producer", "utm-tracking-generator", "wasted-spend-finder", "weekly-account-summary"]
+  },
+  {
+   "repo": "scrapecreators/social-media-research-skills",
+   "names": ["ad-library-teardown", "audience-research", "comment-mining", "competitor-social-research", "content-repurposing", "creator-profile-teardown", "influencer-prospecting", "outlier-post-finder", "product-demand-research", "scrapecreators-api", "social-listening-brief", "social-media-research-skills", "transcript-intelligence", "trend-discovery"]
+  },
+  {
+   "repo": "revfactory/harness",
+   "names": ["evolve", "harness"]
+  },
+  {
+   "repo": "deanpeters/product-manager-skills",
+   "names": ["acquisition-channel-advisor", "activation-design", "agent-orchestration-advisor", "ai-shaped-readiness-advisor", "altitude-horizon-framework", "ansoff-matrix", "assumption-mapping", "autonomous-investigation", "backlog-refinement-advisor", "battle-card-builder", "business-health-diagnostic", "buying-journey-enablement", "company-intel", "company-research", "competitive-analysis-process", "competitive-intel-watch", "competitive-matrix", "competitive-research-snapshot", "context-engineering-advisor", "customer-journey-map", "customer-journey-mapping-workshop", "decision-rights-matrix", "derisk-measurement-advisor", "director-readiness-advisor", "discovery-habits-advisor", "discovery-interview-prep", "discovery-process", "eol-checklist", "eol-internal-enablement", "eol-message", "eol-process", "eol-readiness-advisor", "eol-stakeholder-sequence", "epic-breakdown-advisor", "epic-hypothesis", "executive-onboarding-playbook", "feature-investment-advisor", "finance-based-pricing-advisor", "finance-metrics-quickref", "incoming-request-advisor", "intel-discipline-advisor", "intelligence-collection-disciplines", "jobs-to-be-done", "launch-metrics", "launch-plan", "lean-ux-canvas", "lifecycle-play-advisor", "market-landscape-scan", "message-house", "now-next-later-roadmap", "opportunity-solution-tree", "organic-growth-advisor", "pestel-analysis", "pestel-delta-monitor", "pm-define", "pm-deliver", "pm-determine", "pm-develop", "pm-discover", "pm-drive", "pm-role-charter", "pm-skill-creator", "pm-skills-navigator", "pol-probe", "pol-probe-advisor", "porters-five-forces", "positioning-statement", "positioning-workshop", "prd-development", "press-release", "pricing-packaging-tracker", "prioritization-advisor", "problem-framing-canvas", "problem-statement", "product-lifecycle-plays", "product-manager-skills", "product-sense-interview-answer", "product-strategy-session", "proto-persona", "recommendation-canvas", "release-readiness", "research-synthesis", "retention-diagnostic-advisor", "roadmap-planning", "saas-economics-efficiency-metrics", "saas-revenue-growth-metrics", "sales-value-narrative", "skill-authoring-workflow", "sprint-planning", "stakeholder-engagement-advisor", "stakeholder-identification", "stakeholder-mapping", "storyboard", "storymap", "survey-design-advisor", "swot-analysis", "tam-sam-som-calculator", "usage-data-investigation", "user-story", "user-story-mapping", "user-story-mapping-workshop", "user-story-splitting", "voice-of-customer-miner", "vp-cpo-readiness-advisor", "workshop-facilitation"]
+  },
+  {
+   "repo": "htdt/godogen",
+   "names": ["asset-gen", "engine-guide"]
+  },
+  {
+   "repo": "tw93/waza",
+   "names": ["check", "health", "hunt", "learn", "read", "think", "ui", "waza", "write"]
+  },
+  {
+   "repo": "tech-leads-club/agent-skills",
+   "names": ["accessibility", "agent-skills-mcp", "ai-cold-outreach", "ai-pricing", "ai-sdr", "ai-seo", "ai-ugc-ads", "aws-advisor", "best-practices", "chrome-devtools", "cloudflare-deploy", "codenavi", "coding-guidelines", "component-common-domain-detection", "component-flattening-analysis", "component-identification-sizing", "confluence-assistant", "content-to-pipeline", "core-web-vitals", "coupling-analysis", "create-adr", "create-rfc", "create-technical-design-doc", "cursor-subagent-creator", "decomposition-planning-roadmap", "demo", "docs-writer", "domain-analysis", "domain-identification-grouping", "evolutionary-modular-architecture", "excalidraw-studio", "expansion-retention", "figma", "figma-implement-design", "frontend-blueprint", "frontend-design", "gh-address-comments", "gh-fix-ci", "gtm-engineering", "gtm-metrics", "harness-eval", "jira-assistant", "lead-enrichment", "learning-opportunities", "legacy-migration-planner", "mcp", "mermaid-studio", "modular-decomposition", "modular-design-principles", "multi-platform-launch", "nestjs-modular-monolith", "netlify-deploy", "not-your-babysitter", "nx-ci-monitor", "nx-generate", "nx-run-tasks", "nx-workspace", "paid-creative-ai", "partner-affiliate", "perf-astro", "perf-lighthouse", "perf-web-optimization", "playwright-skill", "positioning-icp", "rails-dev", "react-best-practices", "react-composition-patterns", "react-native-expert", "render-deploy", "sales-motion-design", "security-best-practices", "security-ownership-map", "security-threat-model", "sentry", "seo", "shopify-developer", "skill-architect", "skill-validator", "social-selling", "solo-founder-gtm", "spec-driven-eval", "subagent-creator", "tactical-ddd", "technical-design-doc-creator", "the-fool", "the-judge", "the-jury", "tlc-discover", "tlc-generative-engine-optimization", "tlc-implement", "tlc-plan", "tlc-prd", "tlc-spec-driven", "tlc-spec-lean", "tlc-tickets", "tlc-trace", "vercel-deploy", "video-outreach", "web-accessibility", "web-best-practices", "web-design-guidelines", "web-quality-audit"]
+  },
+  {
+   "repo": "sergebulaev/linkedin-skills",
+   "names": ["linkedin-comment-drafter", "linkedin-content-planner", "linkedin-employee-advocacy", "linkedin-engager-analytics", "linkedin-hook-extractor", "linkedin-humanizer", "linkedin-interviewer", "linkedin-marketing", "linkedin-post-writer", "linkedin-profile-optimizer", "linkedin-reply-handler", "linkedin-repurposer", "linkedin-skills", "linkedin-thread-monitor"]
+  },
+  {
+   "repo": "sawyerhood/dev-browser",
+   "names": ["dev-browser"]
+  },
+  {
+   "repo": "browser-act/skills",
+   "names": ["1688-product-detail", "airbnb-listing-detail", "airbnb-search-listing", "amazon-alexa-qa", "amazon-asin-lookup-api-skill", "amazon-best-selling-products-finder-api-skill", "amazon-bestseller-listing", "amazon-buy-box-monitor-api-skill", "amazon-competitor-analyzer", "amazon-listing-competitor-analysis-skill", "amazon-product-api-skill", "amazon-product-detail", "amazon-product-search-api-skill", "amazon-reviews-api-skill", "amazon-search-listing", "browser-act", "browser-act-skill-forge", "business-contact-social-links-skill", "douyin-video-search", "ebay-item-detail", "ebay-search-listing", "ebay-sold-listings-search", "ecommerce-listing", "ecommerce-product-detail", "ecommerce-reviews", "ecommerce-seller-info", "etsy-category-listing", "etsy-keyword-search", "etsy-product-detail", "etsy-shop-catalog", "facebook-ads-library-search", "facebook-groups-scrape-posts", "facebook-page-posts", "facebook-page-profile-posts", "github-project-contributor-finder-api-skill", "goofish-item-detail", "goofish-search-list", "google-image-api-skill", "google-maps-api-skill", "google-maps-contact-extract", "google-maps-reviews-api-skill", "google-maps-search-api-skill", "google-news-api-skill", "google-search-serp", "google-social-media-finder", "indeed-job-search", "industry-key-contact-radar-api-skill", "instagram-hashtag-posts", "instagram-place-posts", "instagram-post-comments", "instagram-profile-meta", "instagram-profile-posts", "linkedin-jobs-search", "producthunt-launches", "reddit-competitor-analysis-api-skill", "reddit-warmup", "social-media-finder-skill", "taobao-keyword-search", "taobao-product-detail", "taobao-product-reviews", "taobao-shop-catalog", "threads-keyword-search", "threads-profile-search", "threads-user-posts", "tiktok-hashtag-videos", "tiktok-profile-videos", "tiktok-search-videos", "tiktok-video-detail", "trustpilot-company-info", "trustpilot-reviews", "walmart-category-listing", "walmart-keyword-search", "walmart-product-detail", "walmart-product-reviews", "web-research-assistant", "web-search-scraper-api-skill", "webcrawler-deep-crawl", "wechat-article-search-api-skill", "x-dm-auto-chat", "x-keyword-comment", "x-tweet-by-conversation", "x-tweet-by-handle", "x-tweet-by-url", "x-tweet-search", "x-tweet-search-by-query", "xiaohongshu-auto-posting", "xiaohongshu-note-detail", "xiaohongshu-search", "xiaohongshu-search-full", "xiaohongshu-user-profile", "youtube-api-skill", "youtube-batch-transcript-extractor-api-skill", "youtube-channel-api-skill", "youtube-channel-business-email", "youtube-comments-api-skill", "youtube-influencer-finder-api-skill", "youtube-search-api-skill", "youtube-transcript", "youtube-transcript-analysis-api-skill", "youtube-transcript-extractor-api-skill", "youtube-video-api-skill", "zhihu-search-api-skill"]
+  },
+  {
+   "repo": "q00/ouroboros",
+   "names": ["auto", "brownfield", "cancel", "config", "evaluate", "evolve", "help", "idk", "interview", "ooo", "ouroboros", "ouroboros-config", "ouroboros-help", "ouroboros-run", "ouroboros-status", "pm", "publish", "qa", "ralph", "resume-session", "run", "seed", "setup", "status", "tutorial", "unstuck", "update", "welcome"]
+  },
+  {
+   "repo": "nyldn/claude-octopus",
+   "names": ["claude-octopus", "council-verdicts", "debate-kickoff", "flow-define", "flow-deliver", "flow-develop", "flow-discover", "flow-parallel", "flow-spec", "model-cost-compare", "octo", "octopus-architecture", "octopus-quick", "octopus-research", "octopus-security-audit", "octopus-ui-ux-design", "provider-health", "skill-agent-topology", "skill-audit", "skill-authoring", "skill-code-review", "skill-content-pipeline", "skill-context-detection", "skill-copilot-provider", "skill-cost-projections", "skill-council", "skill-coverage-audit", "skill-debate", "skill-debug", "skill-decision-support", "skill-deck", "skill-design-lineage", "skill-doc-delivery", "skill-doc-sync", "skill-doctor", "skill-extract", "skill-factory", "skill-finish-branch", "skill-intake", "skill-intent-contract", "skill-issues", "skill-iterative-loop", "skill-knowledge-work", "skill-meta-prompt", "skill-native-escalation-routing", "skill-parallel-agents", "skill-prd", "skill-pressure-test", "skill-prototype", "skill-refine", "skill-resume", "skill-review-response", "skill-rollback", "skill-security-framing", "skill-ship", "skill-staged-review", "skill-status", "skill-task-management", "skill-tdd", "skill-thought-partner", "skill-verification-gate", "skill-verify", "skill-visual-feedback", "skill-work-slicing", "skill-writing-plans", "sys-configure", "ui-ux-pro-max", "ui-ux-pro-max-skill"]
+  },
+  {
+   "repo": "samber/cc-skills-golang",
+   "names": ["cc-skills-golang", "golang-benchmark", "golang-cli", "golang-code-style", "golang-concurrency", "golang-context", "golang-continuous-integration", "golang-data-structures", "golang-database", "golang-dependency-injection", "golang-dependency-management", "golang-design-patterns", "golang-documentation", "golang-error-handling", "golang-google-wire", "golang-gopls", "golang-graphql", "golang-grpc", "golang-how-to", "golang-lint", "golang-modernize", "golang-naming", "golang-observability", "golang-performance", "golang-pkg-go-dev", "golang-popular-libraries", "golang-project-layout", "golang-refactoring", "golang-safety", "golang-samber-do", "golang-samber-hot", "golang-samber-lo", "golang-samber-mo", "golang-samber-oops", "golang-samber-ro", "golang-samber-slog", "golang-security", "golang-spf13-cobra", "golang-spf13-viper", "golang-stay-updated", "golang-stretchr-testify", "golang-structs-interfaces", "golang-swagger", "golang-testing", "golang-troubleshooting", "golang-uber-dig", "golang-uber-fx"]
+  },
+  {
+   "repo": "ljagiello/ctf-skills",
+   "names": ["ctf-ai-ml", "ctf-crypto", "ctf-forensics", "ctf-malware", "ctf-misc", "ctf-osint", "ctf-pwn", "ctf-reverse", "ctf-similar-search", "ctf-web", "ctf-writeup", "solve-challenge"]
+  },
+  {
+   "repo": "wondelai/skills",
+   "names": ["37signals-way", "architecture-optimization", "blue-ocean-strategy", "clean-architecture", "clean-code", "code-craftsmanship", "cold-start-problem", "contagious", "continuous-discovery", "conversion-optimization", "create-app", "create-business", "create-website", "cro-methodology", "crossing-the-chasm", "ddia-systems", "design-code-architecture", "design-everyday-things", "design-sprint", "domain-driven-design", "drive-motivation", "good-strategy-bad-strategy", "grow-app", "grow-business", "grow-website", "harness-audit", "high-output-management", "high-perf-browser", "hillclimb", "hooked-ux", "hundred-million-offers", "improve-app", "improve-business", "improve-code-quality", "improve-retention", "improve-website", "influence-psychology", "inspired-product", "ios-hig-design", "jobs-to-be-done", "lean-analytics", "lean-startup", "lean-ux", "made-to-stick", "marketing-cro", "metaskills", "microinteractions", "mom-test", "monetizing-innovation", "negotiation", "obviously-awesome", "one-page-marketing", "pragmatic-programmer", "predictable-revenue", "product-innovation", "product-strategy", "refactoring-patterns", "refactoring-ui", "release-it", "remove-technical-debt", "sales-influence", "scorecard-marketing", "skills", "software-design-philosophy", "steve-jobs-design-review", "storybrand-messaging", "strategy-growth", "system-design", "systems-architecture", "team-motivation", "team-topologies", "technical-documentation", "top-design", "traction-eos", "ux-design", "ux-heuristics", "web-typography", "wondelai-skills", "working-with-legacy-code"]
+  },
+  {
+   "repo": "owl-listener/designer-skills",
+   "names": ["a-b-test-design", "accessibility-audit", "accessibility-test-plan", "aesthetic-usability", "affinity-diagram", "animation-principles", "behavioural-analytics", "business-design", "card-sort-analysis", "case-study", "click-test-plan", "color-system", "competitive-analysis", "component-spec", "concept-selection", "content-strategy", "conversational-ux", "critique-affordance", "critique-brand-consistency", "critique-color", "critique-composition", "critique-information-density", "critique-typography", "critique-visual-hierarchy", "dark-mode-design", "data-visualization", "design-brief", "design-critique", "design-debt-audit", "design-impact-reporting", "design-negotiation", "design-ops", "design-principles", "design-qa-checklist", "design-rationale", "design-research", "design-review-process", "design-sprint-plan", "design-system-adoption", "design-system-governance", "design-systems", "design-token", "design-token-audit", "designer-toolkit", "diary-study-plan", "documentation-template", "doherty-threshold", "empathy-map", "error-handling-ux", "experience-map", "feedback-patterns", "fitts-law", "form-design", "gesture-patterns", "handoff-spec", "heuristic-evaluation", "hicks-law", "icon-system", "illustration-style", "information-architecture", "interaction-design", "interfaces-that-feel", "interview-script", "jakobs-law", "jobs-to-be-done", "journey-map", "law-of-closure", "law-of-common-region", "law-of-continuity", "law-of-figure-ground", "law-of-proximity", "law-of-similarity", "layout-grid", "loading-states", "localization-design", "metrics-definition", "micro-interaction-spec", "millers-law", "motion-system", "naming-convention", "navigation-patterns", "north-star-vision", "onboarding-design", "opportunity-framework", "parallel-concepts", "pattern-library", "peak-end-rule", "platform-conventions", "presentation-deck", "prototype-strategy", "prototyping-testing", "qual-quant-triangulation", "readable-measure", "research-repository", "responsive-design", "search-ux", "serial-position-effect", "service-blueprint", "spacing-system", "stakeholder-alignment", "state-machine", "summarize-interview", "survey-design", "team-workflow", "teslers-law", "test-scenario", "theming-system", "typography-scale", "ui-design", "usability-test-plan", "user-flow-diagram", "user-persona", "ux-strategy", "ux-writing", "version-control-strategy", "visual-critique", "visual-hierarchy", "von-restorff-effect", "wireframe-spec", "zeigarnik-effect"]
+  },
+  {
+   "repo": "himself65/finance-skills",
+   "names": ["company-valuation", "data-providers", "discord-reader", "earnings-preview", "earnings-recap", "estimate-analysis", "etf-premium", "finance-data-providers", "finance-market-analysis", "finance-sentiment", "finance-skill-creator", "finance-social-readers", "finance-startup-tools", "finance-ui-tools", "fintel-data", "generative-ui", "hormuz-strait", "hyperliquid-reader", "linkedin-reader", "market-analysis", "opencli-reader", "options-payoff", "saas-valuation-compression", "sepa-strategy", "skill-creator", "social-readers", "startup-analysis", "startup-tools", "stock-correlation", "stock-liquidity", "telegram-reader", "tradingview-mcp", "tradingview-reader", "twitter-reader", "ui-tools", "yc-reader", "yfinance-data"]
+  },
+  {
+   "repo": "apify/agent-skills",
+   "origin": true,
+   "top": true,
+   "names": ["agent-skills", "apify-actor-development", "apify-actor-runtime", "apify-actorization", "apify-agent-skills", "apify-api-to-server-actor", "apify-fix-git-connection", "apify-generate-output-schema", "apify-integration-development", "apify-ultimate-scraper"]
+  },
+  {
+   "repo": "wordpress/agent-skills",
+   "origin": true,
+   "top": true,
+   "names": ["blueprint", "wordpress-router", "wp-abilities-api", "wp-abilities-audit", "wp-abilities-verify", "wp-ability-development", "wp-block-development", "wp-block-themes", "wp-env", "wp-interactivity-api", "wp-patterns", "wp-performance", "wp-phpstan", "wp-playground", "wp-plugin-development", "wp-plugin-directory-guidelines", "wp-project-triage", "wp-rest-api", "wp-wpcli-and-ops", "wpds"]
+  },
+  {
+   "repo": "epicgames/unreal-engine-skills-for-claude-code-plugin",
+   "origin": true,
+   "top": true,
+   "names": ["create-toolset", "unreal-engine-skills-for-claude-code", "unreal-engine-skills-for-claude-code-plugin", "unreal-mcp", "unreal-skill"]
+  },
+  {
+   "repo": "kenryu42/cc-safety-net",
+   "names": ["cc-safety-net"]
+  },
+  {
+   "repo": "daymade/claude-code-skills",
+   "names": ["agent-message", "agent-web-search-setup", "ai-quota-calibrator", "app-evolver", "ashare-news-fetcher", "asr-transcribe-to-text", "audio-router", "auto-repo-setup", "benchmark-due-diligence", "bigdata-skill", "bilibili-source", "capture-screen", "claude-code-hooks", "claude-code-ops-router", "claude-code-permission-triage", "claude-code-ping-start-5h-quota", "claude-export-txt-better", "claude-md-progressive-disclosurer", "claude-migrate-memory-to-doc", "claude-skills-troubleshooting", "claude-switch-models-setup", "claude-usage-analyst", "cli-demo-generator", "cloudflare-troubleshooting", "codex-1m-context-window-setup", "codex-image-gallery", "competitors-analysis", "continue-claude-code-work", "continue-codex-work", "cookie-copy", "data-analysis-discipline", "data-visualization-discipline", "daymade-claude-code", "daymade-sector-research", "daymade-skill", "debugging-network-issues", "deep-research", "design-style-picker", "developing-ios-apps", "devils-advocate", "doc-to-markdown", "docs-cleaner", "docs-router", "docx-creator", "douban-skill", "download-gemini-images", "excalidraw-use", "excel-automation", "fact-checker", "feishu-doc-scraper", "financial-data-collector", "financial-router", "fixing-claude-export-conversations", "floorplan-finder", "frontend-visual-qa", "gangtise-copilot", "gemini-history-analyzer", "ghostty-use", "git-safety-net", "github-contributor", "github-ops", "github-repo-rescue", "github-review-pr", "github-sensitive-data-cleanup", "i18n-expert", "ima-copilot", "image-editor", "interaction-design-board", "kimi-use", "lark-cli-router", "llm-eval-harness", "llm-icon-finder", "llm-wiki-setup", "local-codex", "local-conversation-history", "macos-cleaner", "macos-load-doctor", "macos-permissions", "macos-remote-ime-guard", "macos-troubleshooting", "macos-watchdog", "marketplace-dev", "marketplace-health-check", "meeting-minutes-taker", "meme-creator", "mermaid-tools", "notify-wecom", "openclaw", "openclaw-model-switch", "pdf-creator", "pdf-to-html", "peer-message", "pharma-daily-report", "photo-to-scanned-pdf", "ppt-creator", "prior-work-retrieval", "product-analysis", "product-growth", "prompt-optimizer", "promptfoo-evaluation", "qa-expert", "read-claude-code-history", "read-claude-web-conversation", "read-codex-history", "read-docx-review", "repomix-safe-mixer", "repomix-unmixer", "report-with-html", "scrapling-skill", "setup-notifications-via-wecom", "skill-creator", "skill-evolver", "skill-governance", "skill-reviewer", "skills-search", "slides-creator", "sol-orchestrator", "statusline-generator", "stepfun-asr", "stepfun-tts", "teams-channel-post-writer", "tech-selection", "terminal-screenshot", "terraform-skill", "tibo-reset-codex", "transcript-fixer", "tunnel-doctor", "twitter-reader", "ui-designer", "varun-reset-antigravity", "video-comparer", "windows-remote-desktop-connection-doctor", "wps-doc-scraper", "youtube-downloader"]
+  },
+  {
+   "repo": "mrgoonie/claudekit-skills",
+   "names": ["ai-ml-tools", "backend-tools", "debugging-tools", "devops-tools", "document-processing", "media-tools", "meta-tools", "platform-tools", "problem-solving-tools", "research-tools", "specialized-tools", "web-dev-tools"]
+  }
+ ],
+ "collections": ["behisecc/awesome-claude-skills", "composio-community/awesome-claude-plugins", "composiohq/awesome-claude-skills", "davila7/claude-code-templates", "gamedev-skills/awesome-gamedev-agent-skills", "github/awesome-copilot", "heilcheng/awesome-agent-skills", "hesreallyhim/awesome-claude-code", "jeremylongshore/tons-of-skills-marketplace", "libukai/awesome-agent-skills", "quemsah/awesome-claude-plugins", "rohitg00/awesome-claude-code-toolkit", "sickn33/agentic-awesome-skills", "travisvn/awesome-claude-skills", "voltagent/awesome-openclaw-skills", "voltagent/claude-code-skills"]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "skillissue",
+  "description": "skillissue: a malware check for agent skills and plugins",
+  "owner": {
+    "name": "Athul Iyju Jacob",
+    "url": "https://github.com/aijacob"
+  },
+  "plugins": [
+    {
+      "name": "skillissue",
+      "source": "./",
+      "description": "Checks skills and plugins for malware before they are installed, and audits the ones you already have.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Athul Iyju Jacob",
+        "url": "https://github.com/aijacob"
+      },
+      "homepage": "https://github.com/aijacob/skillissue",
+      "license": "MIT",
+      "category": "security",
+      "keywords": ["security", "skills", "malware", "supply-chain"]
+    }
+  ]
+}
