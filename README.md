@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/aijacob/skillissue/actions/workflows/ci.yml"><img src="https://github.com/aijacob/skillissue/actions/workflows/ci.yml/badge.svg?branch=main" alt="Test status"></a>
   <a href="https://github.com/aijacob/skillissue/releases/latest"><img src="https://img.shields.io/github/v/release/aijacob/skillissue?color=14100f" alt="Latest release"></a>
-  <a href="https://www.npmjs.com/package/skillissue"><img src="https://img.shields.io/npm/v/skillissue?color=14100f" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@aijacob/skillissue"><img src="https://img.shields.io/npm/v/@aijacob/skillissue?color=14100f" alt="npm version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-14100f" alt="MIT licence"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/dependencies-0-14100f" alt="No dependencies"></a>
 </p>
@@ -26,11 +26,11 @@
 **skillissue is a free, open source security scanner that checks AI agent skills (`SKILL.md` folders) and plugins for malware, prompt injection, credential theft and supply-chain tricks.** It audits the skills already on your computer, checks a new one before you install it, and works with skills for Claude, Codex, Cursor, Gemini CLI, GitHub Copilot and dozens of other agents. It only reads files. It never runs them, and it uploads nothing.
 
 ```bash
-npx skillissue                 # audit every skill and plugin you already have
-npx skillissue owner/repo      # check one before you install it
+npx @aijacob/skillissue                # audit every skill and plugin you already have
+npx @aijacob/skillissue owner/repo     # check one before you install it
 ```
 
-![Terminal recording: npx skillissue audits a computer with 10 skills and 1 plugin. One skill is marked dangerous with the file and line, one is risky, nine are clean.](assets/demo.gif)
+![Terminal recording: npx @aijacob/skillissue audits a computer with 10 skills and 1 plugin. One skill is marked dangerous with the file and line, one is risky, nine are clean.](assets/demo.gif)
 
 ## Why you should check a skill first
 
@@ -47,7 +47,7 @@ Stars and install counts don't help much, because both can be faked. skillissue 
 
 | You want | Do this |
 |---|---|
-| **To run it once** | `npx skillissue` |
+| **To run it once** | `npx @aijacob/skillissue` |
 | **Your agent to do it for you** | `npx skills add aijacob/skillissue`, then ask *"is this skill safe to install?"* or *"check the skills I have"* |
 | **Bad installs blocked automatically** | Add the Claude plugin: `/plugin marketplace add aijacob/skillissue`, then `/plugin install skillissue@skillissue` |
 | **To use it in the Claude app** | Download `skillissue.skill` from the [latest release](https://github.com/aijacob/skillissue/releases/latest) and add it to your skills |
@@ -58,13 +58,15 @@ Needs Node.js 18 or newer. The commands are the same on Windows, macOS and Linux
 ## Check a skill before you install it
 
 ```bash
-npx skillissue obra/superpowers                           # a GitHub repository
-npx skillissue owner/repo@v1.2.0                          # a tag, branch or commit
-npx skillissue https://skills.sh/owner/repo/skill-name    # a skills.sh page
-npx skillissue ./downloads/some-skill                     # a folder
-npx skillissue ./downloads/some-skill.skill               # a packaged skill, .zip or .tar.gz
-npx skillissue add owner/repo                             # check first, then install
+npx @aijacob/skillissue obra/superpowers                         # a GitHub repository
+npx @aijacob/skillissue owner/repo@v1.2.0                        # a tag, branch or commit
+npx @aijacob/skillissue https://skills.sh/owner/repo/skill-name  # a skills.sh page
+npx @aijacob/skillissue ./downloads/some-skill                   # a folder
+npx @aijacob/skillissue ./downloads/some-skill.skill             # a packaged skill, .zip or .tar.gz
+npx @aijacob/skillissue add owner/repo                           # check first, then install
 ```
+
+To type less, run `npm install -g @aijacob/skillissue` once. After that the command is just `skillissue`.
 
 Every finding gives the file, the line and the text, so you can check it in seconds. `skillissue explain INJ-003` says why a rule exists and what to do about it.
 
@@ -170,11 +172,11 @@ The job summary gets the Markdown report, and findings show up as code scanning 
 
 ### How do I check if a Claude skill is safe?
 
-Run `npx skillissue owner/repo` with the repository the skill comes from, or `npx skillissue ./folder` if you already downloaded it. You get a verdict (dangerous, risky, review or clean) and the exact file and line behind every finding. Then read the flagged lines yourself.
+Run `npx @aijacob/skillissue owner/repo` with the repository the skill comes from, or `npx @aijacob/skillissue ./folder` if you already downloaded it. You get a verdict (dangerous, risky, review or clean) and the exact file and line behind every finding. Then read the flagged lines yourself.
 
 ### How do I scan the skills I already have installed?
 
-Run `npx skillissue` with nothing after it. It finds the skills and plugins of every agent on the computer and checks them all.
+Run `npx @aijacob/skillissue` with nothing after it. It finds the skills and plugins of every agent on the computer and checks them all.
 
 ### Which AI agents does it work with?
 
@@ -198,7 +200,7 @@ Read the line it points at. If the purpose of the skill explains it, carry on. `
 
 ### I already installed a malicious skill. What should I do?
 
-Don't open or run anything in that folder. `npx skillissue explain incident` prints the steps: find out whether its code ran, remove it, and replace every credential the computer could reach.
+Don't open or run anything in that folder. `npx @aijacob/skillissue explain incident` prints the steps: find out whether its code ran, remove it, and replace every credential the computer could reach.
 
 ### Is there something similar?
 

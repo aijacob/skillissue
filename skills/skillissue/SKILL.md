@@ -46,7 +46,7 @@ Things that change what you should do:
 - **You are in a cloud sandbox, not on the user's machine.** An audit with no arguments only sees the sandbox. Say so, and offer to check a repository, a link or an uploaded file instead.
 - **The network is blocked.** A GitHub target fails with exit code 2. Ask the user to upload the folder or the `.skill` file, and scan that.
 - **Node is missing.** Say that the scanner could not run, then do pass 2 by hand with [references/rules.md](references/rules.md) as the checklist, and say plainly that the automatic pass was skipped.
-- **The scanner itself is not available but npm is.** `npx skillissue <target>` runs the same code.
+- **The scanner itself is not available but npm is.** `npx @aijacob/skillissue <target>` runs the same code.
 
 ## Reading the result
 

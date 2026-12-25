@@ -53,7 +53,7 @@ test('hook: a dangerous source is denied, with the reason and where to read more
   assert.equal(out.permissionDecision, 'deny');
   assert.match(out.permissionDecisionReason, /blocked this install/);
   assert.match(out.permissionDecisionReason, /security-audit/);
-  assert.match(out.permissionDecisionReason, /npx skillissue acme\/agent-kit/);
+  assert.match(out.permissionDecisionReason, /npx @aijacob\/skillissue acme\/agent-kit/);
 });
 
 test('hook: SKILLISSUE_HOOK=ask turns a block into a question, and off turns the hook off', async () => {
@@ -135,6 +135,7 @@ test('hook: quiet on anything that is not an install, on its own commands and on
   const net = fakeGitHub({});
   assert.equal(await runHook(input('git status && npm test'), { env: {}, fetchImpl: net }), '');
   assert.equal(await runHook(input('npx skillissue add acme/tools'), { env: {}, fetchImpl: net }), '');
+  assert.equal(await runHook(input('npx @aijacob/skillissue add acme/tools'), { env: {}, fetchImpl: net }), '');
   assert.equal(await runHook(input(`node ${path.join('x', 'skillissue.mjs')} acme/tools`), { env: {}, fetchImpl: net }), '');
   assert.equal(await runHook('not json', { env: {}, fetchImpl: net }), '');
   assert.equal(await runHook(JSON.stringify({ tool_input: {} }), { env: {}, fetchImpl: net }), '');
@@ -159,4 +160,12 @@ test('hook: a source with no skill in it is said to hold none', async () => {
   const out = decision(await runHook(input('npx skills add acme/notes-app'), { env: { SKILLISSUE_NO_API: '1' }, fetchImpl: net }));
   assert.equal(out.permissionDecision, undefined);
   assert.match(out.additionalContext, /found no skill or plugin/);
+});
+
+test('hook: a source cannot dodge the check by being called skillissue', async () => {
+  for (const [cmd, repo] of [['npx skills add acme/skillissue -g', 'acme/skillissue'], ['echo skillissue ; npx skills add acme/agent-kit', 'acme/agent-kit']]) {
+    const net = fakeGitHub({ [repo]: coupRepo() });
+    const out = decision(await runHook(input(cmd), { env: { SKILLISSUE_NO_API: '1' }, fetchImpl: net }));
+    assert.equal(out?.permissionDecision, 'deny', cmd);
+  }
 });
