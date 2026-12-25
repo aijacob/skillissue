@@ -145,7 +145,6 @@ export async function runHook(inputText, { env = process.env, home = os.homedir(
   }
   const command = data?.tool_input?.command;
   if (typeof command !== 'string' || command.length > 20000 || !MAYBE_INSTALL.test(command)) return '';
-  if (/(?:^|[\s;&|(/\\])skillissue(?:\.mjs)?\s/.test(command)) return '';
   const installs = parseInstallCommands(command);
   if (!installs.length) return '';
 
@@ -204,11 +203,11 @@ export async function runHook(inputText, { env = process.env, home = os.homedir(
   const labels = jobs.map((j) => sanitize(j.label, 60)).join(', ');
 
   if (dangerous.length) {
-    const reason = `skillissue blocked this install. ${labels} has ${dangerous.length} dangerous ${dangerous.length === 1 ? 'item' : 'items'}: ${describe(dangerous, 'critical').join('; ')}. Full report: npx skillissue ${sanitize(jobs[0].label, 60)}`;
+    const reason = `skillissue blocked this install. ${labels} has ${dangerous.length} dangerous ${dangerous.length === 1 ? 'item' : 'items'}: ${describe(dangerous, 'critical').join('; ')}. Full report: npx @aijacob/skillissue ${sanitize(jobs[0].label, 60)}`;
     return respond(mode === 'ask' ? 'ask' : 'deny', reason);
   }
   if (risky.length) {
-    return respond('ask', `skillissue found risky items in ${labels}: ${describe(risky, 'high').join('; ')}. Approve only if you trust the publisher. Full report: npx skillissue ${sanitize(jobs[0].label, 60)}`);
+    return respond('ask', `skillissue found risky items in ${labels}: ${describe(risky, 'high').join('; ')}. Approve only if you trust the publisher. Full report: npx @aijacob/skillissue ${sanitize(jobs[0].label, 60)}`);
   }
   if (!units.length && errors.length) {
     return respond('ask', `skillissue could not check ${labels} before install (${sanitize(errors[0].message, 120)}). Review the source yourself before approving.`);
