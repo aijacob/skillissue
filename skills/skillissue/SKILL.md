@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs Node.js 18 or newer to run the bundled scanner. No packages to install.
 metadata:
   author: Athul Iyju Jacob
-  version: "1.0.0"
+  version: "1.0.1"
   homepage: https://github.com/aijacob/skillissue
 ---
 

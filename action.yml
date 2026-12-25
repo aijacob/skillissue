@@ -1,5 +1,5 @@
-name: skillissue
-description: Check the agent skills and plugins in a repository for malware, prompt injection and supply-chain tricks. Nothing is run, nothing is uploaded.
+name: skillissue agent skill scanner
+description: Check agent skills and plugins for malware, prompt injection and supply-chain attacks. Nothing is run or uploaded.
 author: Athul Iyju Jacob
 branding:
   icon: alert-octagon

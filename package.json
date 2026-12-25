@@ -1,6 +1,6 @@
 {
   "name": "@aijacob/skillissue",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Malware scanner for AI agent skills and plugins. Checks a skill before you install it and audits the ones you already have. Nothing is run, nothing is uploaded, zero dependencies.",
   "type": "module",
   "bin": {
