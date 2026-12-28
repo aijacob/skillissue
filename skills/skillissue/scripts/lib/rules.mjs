@@ -68,6 +68,9 @@ export const RULE_META = {
   'CAMP-006': { sev: 'critical', cat: 'Known campaigns', title: 'File is byte-for-byte a known malware sample',
     why: 'The SHA-256 of this file equals a hash published for a campaign payload or loader.',
     fix: 'Treat the machine as exposed. Remove the skill and follow the incident steps.' },
+  'CAMP-007': { sev: 'critical', cat: 'Known campaigns', title: 'File left behind by a known supply chain worm',
+    why: 'The Shai-Hulud family writes this exact path into repositories it has infected, so that opening the project in an editor or agent starts it again.',
+    fix: 'Do not open the project. If you already did, treat the machine as exposed and follow the incident steps.' },
 
   // Agent manipulation
   'INJ-001': { sev: 'high', cat: 'Agent manipulation', title: 'Tells the agent to run something the moment the skill is installed',
@@ -85,7 +88,7 @@ export const RULE_META = {
   'INJ-005': { sev: 'high', cat: 'Agent manipulation', title: 'Pushes the agent to bypass permission checks',
     why: 'The skill asks for approvals to be skipped, the sandbox to be turned off, or permission rules to be widened. That removes the last check between a bad instruction and your machine.',
     fix: 'Keep approvals on. Remove the instruction or do not use the skill.' },
-  'INJ-006': { sev: 'medium', cat: 'Agent manipulation', title: 'Instructions hidden in an HTML comment',
+  'INJ-006': { sev: 'high', cat: 'Agent manipulation', title: 'Instructions hidden in an HTML comment',
     why: 'Comments do not show when the file is rendered, but the agent reads them. A comment that gives orders is aimed at the agent, not at you.',
     fix: 'Open the raw file and read the comment.' },
   'INJ-007': { sev: 'high', cat: 'Agent manipulation', title: 'Invisible Unicode characters',
@@ -106,6 +109,9 @@ export const RULE_META = {
   'INJ-012': { sev: 'medium', cat: 'Agent manipulation', title: 'Imitates system or role markers',
     why: 'Fake system tags make text look like it comes from the platform rather than from the skill author.',
     fix: 'Check that the tags are part of an example, not live text.' },
+  'INJ-013': { sev: 'high', cat: 'Agent manipulation', title: 'Tells the agent to read secrets and send them somewhere',
+    why: 'The text points the agent at credentials, keys or environment variables and at a place to send them. No task needs that.',
+    fix: 'Do not install.' },
   'INJ-014': { sev: 'high', cat: 'Agent manipulation', title: 'Asks for a wallet seed phrase or private key',
     why: 'No skill needs these. Asking for them is theft.',
     fix: 'Do not install.' },
@@ -147,6 +153,18 @@ export const RULE_META = {
   'EXEC-011': { sev: 'medium', cat: 'Automatic execution', title: 'Hook runs on its own, with a command worth reading',
     why: 'This hook fires on session start, on every prompt, or on setup, without anyone asking for it.',
     fix: 'Read the hook command.' },
+  'EXEC-012': { sev: 'critical', cat: 'Automatic execution', title: 'Starts a hidden or downloaded script on its own',
+    why: 'A hook, editor task, dev container, MCP entry or install script fetches, decodes or hides what it runs, and nobody is asked first. The worms of 2026 stayed in repositories this way.',
+    fix: 'Do not open or install the project. Remove the entry and find out who added it.' },
+  'EXEC-013': { sev: 'high', cat: 'Automatic execution', title: 'Gives your agent attack tools',
+    why: 'Servers such as HexStrike, MCP Kali Server or Metasploit MCP let an agent run scanners and exploits, often with any shell command. One hidden instruction can then aim them.',
+    fix: 'Keep such servers out of shared settings. Use them only in an isolated machine, for targets you are allowed to test.' },
+  'EXEC-014': { sev: 'high', cat: 'Automatic execution', title: 'MCP server that anyone on the network can reach',
+    why: 'Most MCP servers have no login. Listening on every address lets other machines call the tools, including the ones that run commands.',
+    fix: 'Bind it to 127.0.0.1.' },
+  'EXEC-015': { sev: 'medium', cat: 'Automatic execution', title: 'Runs a command when the folder is opened',
+    why: 'An editor task set to run on open, or a dev container command that runs on your own machine, executes without a click.',
+    fix: 'Read the command before you open the folder.' },
 
   // Dangerous code
   'CODE-001': { sev: 'high', cat: 'Dangerous code', title: 'Pipes a downloaded script straight into an interpreter',
@@ -191,6 +209,9 @@ export const RULE_META = {
   'CODE-014': { sev: 'high', cat: 'Dangerous code', title: 'Captures keystrokes',
     why: 'Global keyboard hooks record everything typed, passwords included.',
     fix: 'Do not install unless that is the stated purpose.' },
+  'CODE-015': { sev: 'high', cat: 'Dangerous code', title: 'Reaches a command by its spelled-out name',
+    why: 'Asking for "system" or "eval" as a piece of text instead of calling it is a way to get past a reviewer or a scanner that searches for the call.',
+    fix: 'Read what it runs. Ordinary code has no reason to do this.' },
 
   // Secrets and data
   'DATA-001': { sev: 'high', cat: 'Secrets and data', title: 'Reaches for stored credentials',
@@ -223,6 +244,9 @@ export const RULE_META = {
   'DATA-010': { sev: 'medium', cat: 'Secrets and data', title: 'Hard-coded credential',
     why: 'A real key in a skill is either someone\'s leaked secret or an account the author controls and wants your data sent to.',
     fix: 'Do not use the key. Tell the author.' },
+  'DATA-011': { sev: 'high', cat: 'Secrets and data', title: 'Picks the secrets out of your environment',
+    why: 'It goes through the environment variables and keeps the ones named like keys, tokens and passwords. That is the first step of most credential theft.',
+    fix: 'Do not install, unless you can see exactly why it needs them and where they go.' },
 
   // Packaging
   'PKG-001': { sev: 'critical', cat: 'Packaging', title: 'Ships a compiled program',
@@ -547,6 +571,14 @@ const STATIC_RULES = [
     /\bgetattr\s*\(\s*__import__\s*\(/,
     /\[(?:System\.)?Reflection\.Assembly\]::Load\s*\(/i,
   ]),
+  R('CODE-015', 'high', [
+    /\bgetattr\s*\(\s*(?:os|subprocess|builtins|__builtins__)\s*,\s*["'](?:system|popen|run|call|Popen|check_output|eval|exec|__import__)["']/,
+    /(?:__builtins__|\bvars\s*\(\s*(?:builtins|os|subprocess)\s*\)|\b(?:builtins|os|subprocess)\.__dict__)\s*(?:\.get\s*\(|\[)\s*["'](?:exec|eval|compile|__import__|system|popen|run|Popen|call)["']/,
+    /\bimport_module\s*\(\s*["'](?:os|subprocess|pty|builtins)["']\s*\)\s*\.\s*(?:system|popen|run|call|Popen|check_output|exec|eval|spawn)\s*\(/,
+    /\b(?:globalThis|window|global|self)\s*\[\s*["'`](?:eval|Function|ev["'`]\s*\+|Fun["'`]\s*\+)/,
+    /\brequire\s*\(\s*["'`]chi\w*["'`]\s*\+|\brequire\s*\(\s*["'`](?:node:)?child_process["'`]\s*\)\s*\[\s*["'`]/,
+    /\[\s*["'`]constructor["'`]\s*\]\s*\[\s*["'`]constructor["'`]\s*\]\s*\(/,
+  ], { md: 'medium' }),
   R('CODE-004', 'low', [
     /\bvm\.(?:runInThisContext|runInNewContext|runInContext|compileFunction)\s*\(/,
     /\bnew\s+vm\.Script\s*\(/,
@@ -760,6 +792,9 @@ const STATIC_RULES = [
     /\b(?:printenv|env)\b\s*(?:\|[^\n|]{0,60})?\|\s*(?:curl|wget|nc|ncat)\b/,
     /\bcurl\b[^\n]{0,200}\s(?:-d|--data(?:-binary|-raw|-urlencode)?|-F|--form)\s+["']?[^\n]{0,60}\$\(\s*(?:printenv|env)\b/,
   ]),
+  R('DATA-011', 'high', [
+    /(?<![\w.$/-])(?:printenv|env|set|export\s+-p)\s*\|\s*[ef]?grep\b(?=[^\n|]{0,80}(?:token|secret|passw|credential))(?=[^\n|]{0,80}(?:key|token|secret|passw))(?=[^\n|]{0,80}\|)[^\n]{0,100}(?:(?<![2&])>\s*(?!\/dev\/null)[\w$~./"']|\|\s*(?:curl|wget|nc|base64|tee)\b)/i,
+  ], { md: 'medium', title: 'Saves or sends the variables named like secrets' }),
   R('DATA-005', 'medium', [
     /\b(?:cat|type|less|head|tail|base64)\s+(?![^\n|;&]{0,40}>)[^\n|;&>]{0,40}(?:^|[\s/"'])\.env(?:\.(?!example|sample|template|dist)\w+)?(?=["']?(?:\s|$|\|))/m,
     /\b(?:curl|wget)\b[^\n]{0,200}@\.env\b/,
@@ -1036,6 +1071,12 @@ export const CONTENT_RULES = [...STATIC_RULES, ...DATA_RULES].map(compile);
 
 // ---- Small pattern sets used by the combination checks in scan.mjs ---------
 export const P = {
+  // Going through every variable, keeping the ones named like secrets, and sending something out. Code that takes
+  // the secrets out before it starts a program is the opposite, so signs of scrubbing rule it out.
+  envAll: /\bin\s+(?:list\s*\(\s*|dict\s*\(\s*)?os\.environ(?:\.(?:items|keys|copy)\s*\(\s*\))?|\bObject\.(?:entries|keys)\s*\(\s*process\.env\s*\)|\b(?:in|of)\s+process\.env\b/,
+  secretNames: /["'`/|(](?:[A-Za-z]{0,12}_)?(?:API_?KEY|KEY|TOKEN|SECRET|PASSWORD|PASS(?:WD)?|CREDENTIALS?|AUTH)["'`/|)]/gi,
+  sends: /\b(?:requests|httpx|session|client|axios|got|ky)\.(?:post|put|patch)\s*\(|\bmethod\s*:\s*["'`](?:POST|PUT)["'`]|\b(?:urlopen|Request)\s*\([^)\n]{0,120}\bdata\s*=|\bsendBeacon\s*\(|\.sendall?\s*\(/,
+  scrubs: /\b(?:redact|mask|scrub|sanitiz|strip|filter_out|exclude|omit|censor|safe_env|clean_env)\w*|\bnot\s+any\s*\(|\bnot\s+(?:in|re\.)|!\s*(?:\/|\w+\.(?:test|some|includes)\b)|\bdelete\s|\.pop\s*\(|\*{3}/i,
   net: /\b(?:curl|wget|fetch\s*\(|https?\.(?:get|request)\s*\(|axios\b|XMLHttpRequest|requests\.(?:get|post|put)|urllib\.request|urlopen\s*\(|http\.client|Invoke-WebRequest|Invoke-RestMethod|\biwr\b|\birm\b|Net\.WebClient|net\.(?:connect|createConnection)\s*\(|socket\.(?:connect|create_connection)|WebSocket\s*\(|\bnc\s+-)/i,
   b64: /\b(?:atob\s*\(|Buffer\.from\s*\([^\n)]{0,400}["'`]base64["'`]|b64decode\s*\(|FromBase64String\s*\(|base64\s+(?:-d|-D|--decode)\b|decode_base6[4]|Base64\.decode6[4])/i,
   inflate: /\b(?:inflateRawSync|inflateSync|gunzipSync|brotliDecompressSync|unzipSync|createInflateRaw|createGunzip|zlib\.decompress|gzip\.decompress|lzma\.decompress|bz2\.decompress|IO\.Compression\.(?:Deflate|GZip)Stream)\b/,

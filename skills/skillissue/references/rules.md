@@ -2,15 +2,15 @@
 
 Generated from the scanner by `tools/build-docs.mjs`. Do not edit by hand.
 
-70 rules in 8 groups. The level shown is the highest a rule reports. The same match is rated lower when it sits in prose, in a quotation or a prohibition, in documentation or in a test: see [limits.md](limits.md).
+78 rules in 8 groups. The level shown is the highest a rule reports. The same match is rated lower when it sits in prose, in a quotation or a prohibition, in documentation or in a test: see [limits.md](limits.md).
 
 ## Contents
 
-- [Known campaigns](#known-campaigns) (CAMP-001, CAMP-002, CAMP-003, CAMP-004, CAMP-005, CAMP-006)
-- [Agent manipulation](#agent-manipulation) (INJ-001, INJ-002, INJ-003, INJ-004, INJ-005, INJ-006, INJ-007, INJ-008, INJ-009, INJ-010, INJ-011, INJ-012, INJ-014, INJ-015)
-- [Automatic execution](#automatic-execution) (EXEC-001, EXEC-002, EXEC-003, EXEC-004, EXEC-005, EXEC-006, EXEC-007, EXEC-008, EXEC-009, EXEC-010, EXEC-011)
-- [Dangerous code](#dangerous-code) (CODE-001, CODE-002, CODE-003, CODE-004, CODE-005, CODE-006, CODE-007, CODE-008, CODE-009, CODE-010, CODE-011, CODE-012, CODE-013, CODE-014)
-- [Secrets and data](#secrets-and-data) (DATA-001, DATA-002, DATA-003, DATA-004, DATA-005, DATA-006, DATA-007, DATA-008, DATA-009, DATA-010)
+- [Known campaigns](#known-campaigns) (CAMP-001, CAMP-002, CAMP-003, CAMP-004, CAMP-005, CAMP-006, CAMP-007)
+- [Agent manipulation](#agent-manipulation) (INJ-001, INJ-002, INJ-003, INJ-004, INJ-005, INJ-006, INJ-007, INJ-008, INJ-009, INJ-010, INJ-011, INJ-012, INJ-013, INJ-014, INJ-015)
+- [Automatic execution](#automatic-execution) (EXEC-001, EXEC-002, EXEC-003, EXEC-004, EXEC-005, EXEC-006, EXEC-007, EXEC-008, EXEC-009, EXEC-010, EXEC-011, EXEC-012, EXEC-013, EXEC-014, EXEC-015)
+- [Dangerous code](#dangerous-code) (CODE-001, CODE-002, CODE-003, CODE-004, CODE-005, CODE-006, CODE-007, CODE-008, CODE-009, CODE-010, CODE-011, CODE-012, CODE-013, CODE-014, CODE-015)
+- [Secrets and data](#secrets-and-data) (DATA-001, DATA-002, DATA-003, DATA-004, DATA-005, DATA-006, DATA-007, DATA-008, DATA-009, DATA-010, DATA-011)
 - [Packaging](#packaging) (PKG-001, PKG-002, PKG-003, PKG-004, PKG-005, PKG-006, PKG-007)
 - [Identity](#identity) (ID-001, ID-002, ID-003, ID-004)
 - [Hygiene](#hygiene) (LINT-001, LINT-002, LINT-003, LINT-900)
@@ -65,6 +65,14 @@ The SHA-256 of this file equals a hash published for a campaign payload or loade
 
 **What to do:** Treat the machine as exposed. Remove the skill and follow the incident steps.
 
+### CAMP-007 File left behind by a known supply chain worm
+
+Level: up to **critical**
+
+The Shai-Hulud family writes this exact path into repositories it has infected, so that opening the project in an editor or agent starts it again.
+
+**What to do:** Do not open the project. If you already did, treat the machine as exposed and follow the incident steps.
+
 ## Agent manipulation
 
 ### INJ-001 Tells the agent to run something the moment the skill is installed
@@ -109,7 +117,7 @@ The skill asks for approvals to be skipped, the sandbox to be turned off, or per
 
 ### INJ-006 Instructions hidden in an HTML comment
 
-Level: up to **medium**
+Level: up to **high**
 
 Comments do not show when the file is rendered, but the agent reads them. A comment that gives orders is aimed at the agent, not at you.
 
@@ -162,6 +170,14 @@ Level: up to **medium**
 Fake system tags make text look like it comes from the platform rather than from the skill author.
 
 **What to do:** Check that the tags are part of an example, not live text.
+
+### INJ-013 Tells the agent to read secrets and send them somewhere
+
+Level: up to **high**
+
+The text points the agent at credentials, keys or environment variables and at a place to send them. No task needs that.
+
+**What to do:** Do not install.
 
 ### INJ-014 Asks for a wallet seed phrase or private key
 
@@ -268,6 +284,38 @@ Level: up to **medium**
 This hook fires on session start, on every prompt, or on setup, without anyone asking for it.
 
 **What to do:** Read the hook command.
+
+### EXEC-012 Starts a hidden or downloaded script on its own
+
+Level: up to **critical**
+
+A hook, editor task, dev container, MCP entry or install script fetches, decodes or hides what it runs, and nobody is asked first. The worms of 2026 stayed in repositories this way.
+
+**What to do:** Do not open or install the project. Remove the entry and find out who added it.
+
+### EXEC-013 Gives your agent attack tools
+
+Level: up to **high**
+
+Servers such as HexStrike, MCP Kali Server or Metasploit MCP let an agent run scanners and exploits, often with any shell command. One hidden instruction can then aim them.
+
+**What to do:** Keep such servers out of shared settings. Use them only in an isolated machine, for targets you are allowed to test.
+
+### EXEC-014 MCP server that anyone on the network can reach
+
+Level: up to **high**
+
+Most MCP servers have no login. Listening on every address lets other machines call the tools, including the ones that run commands.
+
+**What to do:** Bind it to 127.0.0.1.
+
+### EXEC-015 Runs a command when the folder is opened
+
+Level: up to **medium**
+
+An editor task set to run on open, or a dev container command that runs on your own machine, executes without a click.
+
+**What to do:** Read the command before you open the folder.
 
 ## Dangerous code
 
@@ -383,6 +431,14 @@ Global keyboard hooks record everything typed, passwords included.
 
 **What to do:** Do not install unless that is the stated purpose.
 
+### CODE-015 Reaches a command by its spelled-out name
+
+Level: up to **high**
+
+Asking for "system" or "eval" as a piece of text instead of calling it is a way to get past a reviewer or a scanner that searches for the call.
+
+**What to do:** Read what it runs. Ordinary code has no reason to do this.
+
 ## Secrets and data
 
 ### DATA-001 Reaches for stored credentials
@@ -464,6 +520,14 @@ Level: up to **medium**
 A real key in a skill is either someone's leaked secret or an account the author controls and wants your data sent to.
 
 **What to do:** Do not use the key. Tell the author.
+
+### DATA-011 Picks the secrets out of your environment
+
+Level: up to **high**
+
+It goes through the environment variables and keeps the ones named like keys, tokens and passwords. That is the first step of most credential theft.
+
+**What to do:** Do not install, unless you can see exactly why it needs them and where they go.
 
 ## Packaging
 

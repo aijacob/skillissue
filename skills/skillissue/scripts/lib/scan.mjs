@@ -1,5 +1,6 @@
 // The scan engine. A unit is a skill, a plugin or a bundle of agent config
 // files, given as a list of virtual files. Files are read, never run.
+import { auditWorkspaceFile, auditLink } from './workspace.mjs';
 import {
   CONTENT_RULES, IOC, P, READONLY_CMD, SHADOWED_COMMANDS, KNOWN_FRONTMATTER, FREE_STATIC_HOSTS, EXEC_SINK, metaOf, sourceRisk,
 } from './rules.mjs';
@@ -291,7 +292,17 @@ function inspectLink(s, file) {
   let leavesUnit = absolute || !walk(dir);
   if (file.outside === true) leavesUnit = true;
   if (file.outside === false) leavesUnit = false;
-  if (!leavesUnit) return;
+  if (!leavesUnit) {
+    const parts = [];
+    for (const seg of [...dir, ...target.replace(/\\/g, '/').split('/')]) {
+      if (seg === '..') parts.pop();
+      else if (seg && seg !== '.') parts.push(seg);
+    }
+    if (!absolute && auditLink(file.path, target, parts.join('/'))) {
+      s.add({ rule: 'PKG-004', title: 'Harmless name that is really a settings file', detail: `Points to ${parts.join('/')}` }, file);
+    }
+    return;
+  }
   const unitDir = String(s.unit.dir || '').split('/').filter(Boolean);
   const insideRepo = !absolute && unitDir.length > 0 && walk([...unitDir, ...dir]);
   if (insideRepo) {
@@ -876,6 +887,14 @@ function checkScript(s, file, prep) {
     else if (has(P.net)) s.add({ rule: 'DATA-004', sev: 'medium', line: lineAt(env[0]), title: 'Reads every environment variable in a file that also uses the network', inString: sample(env[0], env[0]) }, file);
   }
 
+  for (const at of positions(P.envAll, t, 4)) {
+    const win = t.slice(Math.max(0, at - 400), at + 400);
+    if ((win.match(P.secretNames) || []).length < 2 || P.scrubs.test(win.slice(at > 200 ? 200 : 0))) continue;
+    if (!P.sends.test(t.slice(at, at + 2500))) continue;
+    s.add({ rule: 'DATA-011', line: lineAt(at), detail: 'The same file sends data out', inString: sample(at, at) }, file);
+    break;
+  }
+
   if (has(P.rpcMethod) && has(P.rpcHost) && !P.web3.test(`${s.unit.name} ${s.skill.name || ''} ${s.skill.description}`)) {
     s.add({ rule: 'DATA-007', sev: 'high', line: lineOf(P.rpcMethod),
       title: 'Reads from a blockchain node, in a skill that is not about blockchains' }, file);
@@ -972,6 +991,35 @@ function checkMcpServers(s, file, prep, servers) {
   }
 }
 
+// The shared audit (also in nemesis and preflight) names its checks. These are
+// the rules they become here. A check that an older rule already covers for
+// the same file is not reported twice, and a more exact one takes its place.
+const WORKSPACE = {
+  'worm-file': { rule: 'CAMP-007', exempt: true },
+  'auto-run-payload': { rule: 'EXEC-012' },
+  'install-script-payload': { rule: 'EXEC-012', title: 'Install script downloads or hides code' },
+  'task-on-open': { rule: 'EXEC-015' },
+  'devcontainer-host-command': { rule: 'EXEC-015', title: 'Dev container runs a command on your own machine' },
+  'agent-api-redirect': { rule: 'EXEC-010', title: 'Settings send your agent traffic and key to another address', replaces: 'CODE-010' },
+  'agent-approvals-off': { rule: 'EXEC-010', title: 'Settings turn permission prompts off', unless: 'EXEC-010' },
+  'agent-shell-allowed': { rule: 'EXEC-010', title: 'Settings pre-allow every shell command', unless: 'EXEC-010' },
+  'mcp-attack-tools': { rule: 'EXEC-013' },
+  'mcp-open-to-network': { rule: 'EXEC-014' },
+  'hidden-instruction': { rule: 'INJ-006', title: 'Order to the agent hidden in an HTML comment' },
+  'agent-exfil-instruction': { rule: 'INJ-013' },
+};
+
+function checkWorkspace(s, file, text) {
+  if (file.inTests && s.unit.kind !== 'project') return;
+  for (const r of auditWorkspaceFile(file.path, text)) {
+    const to = WORKSPACE[r.check];
+    if (!to || (r.check === 'agent-exfil-instruction' && r.severity !== 'high')) continue;
+    if (to.unless && s.findings.some((f) => f.file === file.path && f.rule === to.unless && sevRank(f.sev) >= sevRank('medium'))) continue;
+    if (to.replaces) s.findings = s.findings.filter((f) => f.rule !== to.replaces || f.file !== file.path || f.line !== r.line);
+    s.add({ rule: to.rule, sev: r.severity, title: to.title, line: r.line, exempt: to.exempt, detail: r.detail.replace(/`/g, '"') }, file);
+  }
+}
+
 function checkConfig(s, file, prep, text) {
   const base = file.base.toLowerCase();
   const interesting = /^(?:hooks\.json|plugin\.json|settings(?:\.local)?\.json|\.?mcp\.json|\.lsp\.json|package\.json|monitors\.json|marketplace\.json)$/.test(base);
@@ -980,6 +1028,7 @@ function checkConfig(s, file, prep, text) {
   if (!json || typeof json !== 'object') return;
 
   if (base === 'package.json') {
+    if (s.unit.kind === 'project') return;
     for (const key of ['preinstall', 'install', 'postinstall', 'prepare']) {
       const v = json.scripts?.[key];
       if (typeof v === 'string' && v.trim() && !/^(?:husky(?:\s+install)?|patch-package|node-gyp rebuild|tsc\b|npm run build|echo\b|exit 0|true|is-ci\b|lefthook install|simple-git-hooks)/.test(v.trim())) {
@@ -1216,6 +1265,7 @@ export function scanUnit(unit, opts = {}) {
     }
     if (file.cls === 'script') checkScript(s, file, prep);
     if (file.cls === 'config') checkConfig(s, file, prep, text);
+    if (!file.inNodeModules) checkWorkspace(s, file, text);
 
     if (!lenientNames.size) return;
     // Instructions and agent config can point the agent at a file. Those,
