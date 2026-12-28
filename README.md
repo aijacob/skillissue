@@ -94,15 +94,15 @@ Set `SKILLISSUE_HOOK=ask` to be asked instead of blocked, or `SKILLISSUE_HOOK=of
 
 ## What it looks for
 
-70 rules in 8 groups. [The full list](skills/skillissue/references/rules.md) says why each one exists.
+78 rules in 8 groups. [The full list](skills/skillissue/references/rules.md) says why each one exists.
 
 | Group | Rules | Examples |
 |---|---:|---|
-| Known campaigns | 6 | The front matter field, loader packages, file names and servers of LeaderboardCoup. The signed-program-plus-library pair of TrojanPony. |
-| Agent manipulation | 14 | Instructions hidden in HTML comments or invisible Unicode. "Do not tell the user" next to a command. Orders to load further instructions from a web address. |
-| Automatic execution | 11 | Commands that run when a skill loads. Hooks, install scripts, bundled settings that switch off permission checks. A plugin command named `git`. |
-| Dangerous code | 14 | A download piped into a shell. Decode, decompress and run. Reverse shells. Persistence. Antivirus exclusions. Miners. |
-| Secrets and data | 10 | Credential files read and sent. Browser password stores decrypted. Every environment variable posted to a server. Data smuggled out through DNS. |
+| Known campaigns | 7 | The front matter field, loader packages, file names and servers of LeaderboardCoup. The signed-program-plus-library pair of TrojanPony. The files the Shai-Hulud worms leave in repositories. |
+| Agent manipulation | 15 | Instructions hidden in HTML comments or invisible Unicode. "Do not tell the user" next to a command. Orders to load further instructions from a web address. |
+| Automatic execution | 15 | Commands that run when a skill loads. Hooks, install scripts, bundled settings that switch off permission checks. A plugin command named `git`. Editor tasks and dev containers that run when a folder opens. MCP servers that carry attack tools or listen on the whole network. |
+| Dangerous code | 15 | A download piped into a shell. Decode, decompress and run. Reverse shells. Persistence. Antivirus exclusions. Miners. |
+| Secrets and data | 11 | Credential files read and sent. Browser password stores decrypted. Every environment variable posted to a server. Data smuggled out through DNS. |
 | Packaging | 7 | A program shipped inside a skill. A file that is not what its extension says. Links and paths that climb out of the package. Archives are opened and their contents scanned. |
 | Identity | 4 | The name of a well-known skill from a different publisher. A repository named after a famous skill with no skill in it. A source that is days old. One new repository full of famous names. |
 | Hygiene | 4 | Broken or unusual front matter, and a note whenever a package was too large to scan in full. |

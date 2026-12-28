@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { auditWorkspaceFile, auditLink } from './workspace.mjs';
 import { readArchive, readTarGzStream, isArchiveBuffer, ArchiveError } from './archive.mjs';
 import { fetchBytes, fetchJson, githubToken, codeloadBase, githubApiBase, FetchError } from './fetch.mjs';
 import { parseFrontmatter } from './frontmatter.mjs';
@@ -13,7 +14,7 @@ export class TargetError extends Error {}
 const SKIP_DIRS = new Set(['.git', '.hg', '.svn', '.venv', 'venv', '__pycache__', '.pytest_cache', '.mypy_cache',
   '.ruff_cache', '.tox', '.next', '.turbo', '.DS_Store']);
 
-const AGENT_CONFIG = /^(?:CLAUDE\.md|CLAUDE\.local\.md|AGENTS\.md|GEMINI\.md|\.cursorrules|\.windsurfrules|\.clinerules|\.goosehints|\.mcp\.json|\.claude\/(?:settings(?:\.local)?\.json|(?:commands|agents|hooks|rules|output-styles)\/.+)|\.cursor\/(?:rules\/.+|mcp\.json|hooks\.json)|\.github\/copilot-instructions\.md|\.codex\/(?:config\.toml|hooks\.json|prompts\/.+)|\.gemini\/settings\.json|opencode\.jsonc?|\.vscode\/mcp\.json|\.windsurf\/rules\/.+|\.kiro\/(?:steering|hooks)\/.+)$/i;
+const AGENT_CONFIG = /^(?:CLAUDE\.md|CLAUDE\.local\.md|AGENTS\.md|GEMINI\.md|\.cursorrules|\.windsurfrules|\.clinerules|\.goosehints|\.mcp\.json|\.claude\/(?:settings(?:\.local)?\.json|(?:commands|agents|hooks|rules|output-styles)\/.+)|\.cursor\/(?:rules\/.+|mcp\.json|hooks\.json)|\.github\/copilot-instructions\.md|\.codex\/(?:config\.toml|hooks\.json|prompts\/.+)|\.gemini\/settings\.json|opencode\.jsonc?|\.vscode\/(?:mcp|tasks|settings)\.json|\.claude\/(?:setup\.mjs|router_runtime\.js)|\.vscode\/setup\.mjs|(?:setup_bun|bun_environment)\.js|\.?devcontainer(?:\/[\w-]+)?\/devcontainer\.json|\.devcontainer\.json|\.windsurf\/rules\/.+|\.kiro\/(?:steering|hooks)\/.+)$/i;
 
 const TEST_DIR = /(?:^|\/)(?:tests?|__tests__|specs?|fixtures?|__fixtures__|testdata|e2e|evals)(?:\/|$)/i;
 
@@ -261,7 +262,10 @@ export function splitUnits(allFiles, base) {
     return units;
   }
 
-  const config = leftover.filter((f) => AGENT_CONFIG.test(f.path));
+  // The package.json of a product is not agent config. It is only read here
+  // for an install script that fetches or hides what it runs.
+  const payload = (f) => /^package\.json$/.test(f.path) && auditWorkspaceFile(f.path, peekText(f)).some((r) => r.check === 'install-script-payload');
+  const config = leftover.filter((f) => AGENT_CONFIG.test(f.path) || payload(f) || (f.type === 'symlink' && !/(?:^|\/)node_modules\//.test(f.path) && auditLink(f.path, String(f.linkTarget || ''), String(f.linkTarget || '').replace(/^\.\//, ''))));
   if (config.length) {
     units.push({
       kind: 'project',
