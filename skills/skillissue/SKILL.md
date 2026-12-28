@@ -1,7 +1,7 @@
 ---
 name: skillissue
 description: Checks agent skills, plugins and MCP config for malware, prompt injection and supply-chain tricks, before install and after. Use whenever the user asks if a skill, plugin, SKILL.md, .skill file, GitHub repo or skills.sh link is safe or legit, wants to install, vet, review or audit one, asks you to scan the skills they already have, mentions malicious or fake skills, a stealer, LeaderboardCoup, TrojanPony or other skills.sh malware, or worries a skill compromised their machine. Also use it on your own initiative before you install or run any third-party skill or plugin, even when nobody asked for a check.
-license: MIT
+license: Apache-2.0
 compatibility: Needs Node.js 18 or newer to run the bundled scanner. No packages to install.
 metadata:
   author: Athul Iyju Jacob

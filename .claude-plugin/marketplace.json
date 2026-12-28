@@ -16,7 +16,7 @@
         "url": "https://github.com/aijacob"
       },
       "homepage": "https://github.com/aijacob/skillissue",
-      "license": "MIT",
+      "license": "Apache-2.0",
       "category": "security",
       "keywords": ["security", "skills", "malware", "supply-chain"]
     }

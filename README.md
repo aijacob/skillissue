@@ -10,7 +10,7 @@
   <a href="https://github.com/aijacob/skillissue/actions/workflows/ci.yml"><img src="https://github.com/aijacob/skillissue/actions/workflows/ci.yml/badge.svg?branch=main" alt="Test status"></a>
   <a href="https://github.com/aijacob/skillissue/releases/latest"><img src="https://img.shields.io/github/v/release/aijacob/skillissue?color=14100f" alt="Latest release"></a>
   <a href="https://www.npmjs.com/package/@aijacob/skillissue"><img src="https://img.shields.io/npm/v/@aijacob/skillissue?color=14100f" alt="npm version"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-14100f" alt="MIT licence"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-14100f" alt="Apache 2.0 licence"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/dependencies-0-14100f" alt="No dependencies"></a>
 </p>
 
@@ -218,4 +218,10 @@ If it saved you from a bad install, a star helps other people find it.
 
 ## Licence
 
-[MIT](LICENSE), free for personal and commercial use. Made by [Athul Iyju Jacob](https://athuliyjujacob.com).
+[Apache 2.0](LICENSE), free for personal and commercial use. Made by [Athul Iyju Jacob](https://athuliyjujacob.com).
+
+**Using skillissue in your own project?** If you share it or something built on it, keep the [NOTICE](https://github.com/aijacob/skillissue/blob/main/NOTICE) file with it, as the licence asks. A visible credit is optional and always welcome:
+
+```md
+[![Made with skillissue](https://img.shields.io/badge/made_with-skillissue-14100f)](https://github.com/aijacob/skillissue)
+```
