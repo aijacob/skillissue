@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The licence is now Apache 2.0 instead of MIT, with a NOTICE file that credits Athul Iyju Jacob. Versions already released stay under MIT.
 - Reads the files that act when a project is opened, not only the skills inside it: editor tasks, dev containers, agent settings and hooks, MCP entries, install scripts, and links with a harmless name that lead to a settings file.
 - `CAMP-007`: the files the Shai-Hulud family of worms writes into repositories.
 - `EXEC-012` to `EXEC-015`: something that starts a hidden or downloaded script on its own, MCP servers that hand the agent attack tools (HexStrike, MCP Kali Server, Metasploit MCP), MCP servers open to the whole network, and commands that run when the folder is opened.

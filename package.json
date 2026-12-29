@@ -15,6 +15,7 @@
     "action.yml",
     "README.md",
     "LICENSE",
+    "NOTICE",
     "CHANGELOG.md",
     "SECURITY.md"
   ],
@@ -51,7 +52,7 @@
     "sarif"
   ],
   "author": "Athul Iyju Jacob (https://github.com/aijacob)",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/aijacob/skillissue.git"
