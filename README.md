@@ -155,7 +155,7 @@ permissions:
 
 steps:
   - uses: actions/checkout@v7
-  - uses: aijacob/skillissue@v1
+  - uses: aijacob/skillissue@v1.0.1
     with:
       path: .
       fail-on: high
